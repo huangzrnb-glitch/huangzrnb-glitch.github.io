@@ -190,6 +190,25 @@ body::before{
 .about-body{color:var(--ink-soft);font-size:16px;line-height:2;margin-top:22px;max-width:38em}
 .about-body strong{font-weight:700;color:var(--ink)}
 
+/* 关于：三张定位卡 + 工作流 */
+.about-cards{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4.4vh,44px);border-top:1px solid var(--ink)}
+.ac{padding:20px 22px 22px 0;border-right:1px solid var(--line-2)}
+.ac:last-child{border-right:none;padding-right:0}
+.ac-no{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+.ac h3{font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:.06em;margin-top:9px}
+.ac p{margin-top:7px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+
+.flow{margin-top:clamp(24px,3.8vh,36px);padding-top:18px;border-top:1px solid var(--line-2)}
+.fl-k{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+.flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.flow li{
+  position:relative;display:flex;align-items:baseline;gap:8px;
+  font-size:13px;letter-spacing:.05em;color:var(--ink-soft);white-space:nowrap;
+}
+.flow li i{font-family:Inter,var(--sans);font-style:normal;font-size:9.5px;letter-spacing:.1em;color:var(--accent)}
+.flow li::after{content:"";position:absolute;right:-4px;top:9px;width:5px;height:1px;background:var(--line)}
+.flow li:last-child::after{display:none}
+
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(32px,5vh,52px);border-top:1px solid var(--line)}
 .stat{padding:22px 20px 22px 0;border-right:1px solid var(--line-2)}
 .stat:last-child{border-right:none}
@@ -230,6 +249,29 @@ body::before{
   transition:all .3s;
 }
 .skill:hover .chips li{border-color:rgba(43,70,208,.34);color:var(--accent)}
+
+/* 工具栈与熟练度 */
+.stack{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  padding:0 0 20px;margin-bottom:4px;
+}
+.st-k{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+.stack ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.stack li{
+  font-size:11.5px;letter-spacing:.06em;padding:6px 13px;border:1px solid var(--line);
+  border-radius:999px;color:var(--ink-soft);background:rgba(255,255,255,.66);
+}
+.skill-lv{
+  font-style:normal;font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.2em;
+  color:var(--accent);border:1px solid rgba(43,70,208,.28);border-radius:999px;padding:3px 9px;
+  transform:translateY(-2px);
+}
+.skill:hover .skill-lv{background:rgba(43,70,208,.08)}
+.outputs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:clamp(26px,4vh,40px)}
+.out{padding:20px 16px 20px 0;border-right:1px solid var(--line-2)}
+.out:last-child{border-right:none;padding-right:0}
+.out b{display:block;font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.08em}
+.out span{display:block;margin-top:6px;font-size:12px;line-height:1.8;color:var(--muted)}
 
 /* ===== 作品 ===== */
 .works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.8vw,22px)}
@@ -399,6 +441,14 @@ body::before{
   .sec-title{font-size:24px}
   .sec-en{margin:0}
   .sec-note{width:100%;margin-top:12px}
+  .about-cards{grid-template-columns:1fr}
+  .ac{border-right:none;border-bottom:1px solid var(--line-2);padding:16px 0 18px}
+  .ac:last-child{border-bottom:none}
+  .flow ol{grid-template-columns:repeat(2,1fr);gap:10px 16px}
+  .flow li::after{display:none}
+  .outputs{grid-template-columns:repeat(2,1fr)}
+  .out{padding:16px 14px 18px 0}
+  .out:nth-child(2n){border-right:none}
   .work,.work.w7,.work.w5,.work.w12{grid-column:span 12}
   .w12 .cover{height:clamp(200px,50vw,300px)}
 }
@@ -495,6 +545,34 @@ body::before{
       <p class="about-lead rv">比起只做图、或只剪片，我更习惯<em>从商品本身出发</em>：先想清楚卖点怎么落到画面上，再决定怎么拍、怎么修、怎么剪。</p>
       <p class="about-body rv d1">我是黄宗锐，广东珠海人，就读于珠海市技师学院电子商务专业。日常打交道最多的是 <strong>Photoshop、剪映和相机</strong>：能用 PS 把产品修到干净透亮、把主图排得有点击欲；能在影棚里自己搭灯，处理金属反光、衣物褶皱、美妆质感这些常见难点；也能把素材粗剪、精剪、卡点、调色，独立输出一条完整的带货短片。<br><br>不追求花哨，追求「看得懂、点得进、记得住」。改稿会有耐心，细节会抠到底。</p>
 
+      <div class="about-cards rv d2">
+        <article class="ac">
+          <span class="ac-no">A / 想清楚</span>
+          <h3>先找卖点</h3>
+          <p>拿到商品先问一句：它凭什么让人点进来。把这句话变成画面上的第一眼。</p>
+        </article>
+        <article class="ac">
+          <span class="ac-no">B / 拍到位</span>
+          <h3>再定画面</h3>
+          <p>构图、光位、配色一起定，按最终要用的尺寸与裁切留好余量，减少返工。</p>
+        </article>
+        <article class="ac">
+          <span class="ac-no">C / 剪出来</span>
+          <h3>最后成片</h3>
+          <p>修图、排版、卡点、调色一条线走完，主图、详情页、短视频同批交付。</p>
+        </article>
+      </div>
+
+      <div class="flow rv d2">
+        <span class="fl-k">我的工作流</span>
+        <ol>
+          <li><i>01</i>需求与卖点</li>
+          <li><i>02</i>拍摄与布光</li>
+          <li><i>03</i>修图与排版</li>
+          <li><i>04</i>剪辑与出片</li>
+        </ol>
+      </div>
+
       <div class="stats rv d2">
         <div class="stat"><span class="stat-num">05</span><span class="stat-cap">核心技能</span></div>
         <div class="stat"><span class="stat-num">0<sup>→</sup>1</span><span class="stat-cap">从拍摄到成片</span></div>
@@ -525,11 +603,19 @@ body::before{
       <p class="sec-note">五项能力串成一条完整的商品内容链路：拍摄 → 修图 → 剪辑 → 出片。</p>
     </aside>
 
+    <div>
+    <div class="stack rv">
+      <span class="st-k">常用工具</span>
+      <ul>
+        <li>Photoshop</li><li>剪映专业版</li><li>相机 / 单反</li><li>影棚灯</li><li>Word</li><li>Excel</li><li>PowerPoint</li>
+      </ul>
+    </div>
+
     <div class="skills">
       <article class="skill rv">
         <div class="skill-no">01</div>
         <div>
-          <div class="skill-head"><h3>剪映后期剪辑</h3><span>Video Editing</span></div>
+          <div class="skill-head"><h3>剪映后期剪辑</h3><span>Video Editing</span><em class="skill-lv">熟练</em></div>
           <p>熟练掌握剪映全流程后期操作，可完成素材筛选、粗剪精剪、字幕识别与校对、配乐卡点、调色、转场及基础特效制作，独立完成短视频成片输出。擅长快节奏的电商带货类短片剪辑。</p>
           <ul class="chips"><li>粗剪 / 精剪</li><li>字幕校对</li><li>配乐卡点</li><li>调色转场</li><li>带货短片</li></ul>
         </div>
@@ -538,7 +624,7 @@ body::before{
       <article class="skill rv">
         <div class="skill-no">02</div>
         <div>
-          <div class="skill-head"><h3>PS 设计</h3><span>Graphic Design</span></div>
+          <div class="skill-head"><h3>PS 设计</h3><span>Graphic Design</span><em class="skill-lv">熟练</em></div>
           <p>熟练使用 Photoshop，掌握抠图、产品精修、色彩校正、图层排版、海报与主图设计，能够制作电商主图、活动促销图与详情页模块，优化商品视觉，提升店铺视觉吸引力。</p>
           <ul class="chips"><li>抠图精修</li><li>主图设计</li><li>详情页模块</li><li>活动海报</li></ul>
         </div>
@@ -547,7 +633,7 @@ body::before{
       <article class="skill rv">
         <div class="skill-no">03</div>
         <div>
-          <div class="skill-head"><h3>商业产品拍摄</h3><span>Product Shooting</span></div>
+          <div class="skill-head"><h3>商业产品拍摄</h3><span>Product Shooting</span><em class="skill-lv">掌握</em></div>
           <p>具备商品实拍能力，能熟练操作相机，掌握构图法则与景深控制，针对电商平台要求完成商品静物拍摄，精准还原产品外观、材质与细节，为店铺主图、详情页、短视频提供高质量原始素材。</p>
           <ul class="chips"><li>相机操作</li><li>构图 / 景深</li><li>静物拍摄</li><li>材质还原</li></ul>
         </div>
@@ -556,7 +642,7 @@ body::before{
       <article class="skill rv">
         <div class="skill-no">04</div>
         <div>
-          <div class="skill-head"><h3>影棚布光</h3><span>Studio Lighting</span></div>
+          <div class="skill-head"><h3>影棚布光</h3><span>Studio Lighting</span><em class="skill-lv">掌握</em></div>
           <p>学习并实践多种影棚布光方案，理解光位、光质对产品表现的影响，可根据产品特性自主搭建灯光，处理金属反光、衣物褶皱、美妆质感等常见拍摄难题，通过布光强化产品立体感与质感，满足电商视觉标准化要求。</p>
           <ul class="chips"><li>光位设计</li><li>反光控制</li><li>质感强化</li><li>标准化出图</li></ul>
         </div>
@@ -565,11 +651,19 @@ body::before{
       <article class="skill rv">
         <div class="skill-no">05</div>
         <div>
-          <div class="skill-head"><h3>办公与文档</h3><span>Office</span></div>
+          <div class="skill-head"><h3>办公与文档</h3><span>Office</span><em class="skill-lv">精通</em></div>
           <p>精通 Word、Excel、PowerPoint 全功能运用。Word 擅长文档排版、需求方案与成果汇报整理，格式规范、逻辑清晰；Excel 可完成数据统计、表格分析与可视化；PowerPoint 擅长演示文稿制作，版式美观、重点突出，适配项目汇报与方案展示。</p>
           <ul class="chips"><li>Word 排版</li><li>Excel 数据</li><li>PPT 版式</li></ul>
         </div>
       </article>
+    </div>
+
+    <div class="outputs rv">
+      <div class="out"><b>主图</b><span>白底 / 场景图，按平台尺寸出套图</span></div>
+      <div class="out"><b>详情页</b><span>卖点拆模块，图文节奏先排后做</span></div>
+      <div class="out"><b>短视频</b><span>15–70 秒，竖版为主，卡点成片</span></div>
+      <div class="out"><b>文档</b><span>方案与汇报，Word / Excel / PPT</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -667,13 +761,13 @@ body::before{
         <p class="rv d1">无论是项目合作、需求咨询，还是交流学习、经验探讨，都欢迎随时找我聊聊。</p>
 
         <div class="contact-list rv d2">
-          <div class="c-row"><span class="k">WECHAT</span><span class="v">待填写</span></div>
-          <div class="c-row"><span class="k">PHONE</span><span class="v">待填写</span></div>
-          <div class="c-row"><span class="k">MAIL</span><span class="v">待填写</span></div>
+          <div class="c-row"><span class="k">WECHAT</span><span class="v">hzr09412</span></div>
+          <div class="c-row"><span class="k">PHONE</span><a class="v" href="tel:13536572993">13536572993</a></div>
+          <div class="c-row"><span class="k">MAIL</span><a class="v" href="mailto:hzr13536572993@qq.com">hzr13536572993@qq.com</a></div>
         </div>
 
         <div class="c-foot rv d3">
-          <span>把上面三项换成你的真实联系方式，即可直接投递。</span>
+          <span>以上方式都能直接联系到我，看到会尽快回复。</span>
           <a class="c-top" href="#top">回到顶部 ↑</a>
         </div>
       </div>
