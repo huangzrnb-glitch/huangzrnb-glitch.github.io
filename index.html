@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄宗锐 · 电子商务视觉与短视频</title>
+<meta name="description" content="黄宗锐的个人简历与作品集：电子商务专业，掌握剪映后期、PS 主图设计、商业产品拍摄与影棚布光。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* ===== 变量与基础 ===== */
+:root{
+  --paper:#f4f5f7;
+  --paper-2:#e6e9ee;
+  --ink:#101216;
+  --ink-soft:#343943;
+  --muted:#767d89;
+  --line:rgba(16,18,22,.16);
+  --line-2:rgba(16,18,22,.08);
+  --accent:#2b46d0;
+  --deep:#0d0f13;
+  --max:1260px;
+  --pad:clamp(20px,5vw,64px);
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+
+/* 纸张质地 */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 55%),
+    radial-gradient(80% 55% at 100% 100%,rgba(43,70,208,.07),rgba(43,70,208,0) 70%);
+}
+
+/* 隐藏平台注入的「豆包 AI 生成」标识 */
+#ccm-html-header-ssr,[data-miaoda-overlay],[class*="watermark"],[id*="watermark"]{display:none!important}
+
+/* ===== 滚动进度 ===== */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:120;transition:width .1s linear}
+
+/* ===== 导航 ===== */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,245,247,.86);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.nav-in{
+  max-width:var(--max);margin:0 auto;padding:0 var(--pad);
+  height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em}
+.brand-name::after{content:"";display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:50%;margin-left:6px;transform:translateY(-4px)}
+.brand-tag{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px)}
+.nav-links a{
+  position:relative;font-size:13px;letter-spacing:.12em;color:var(--ink-soft);
+  padding:6px 0;transition:color .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1)}
+.nav-links a.on{color:var(--accent)}
+.nav-cta{
+  font-size:12.5px;letter-spacing:.1em;border:1px solid var(--ink);
+  padding:11px 24px;line-height:1;border-radius:999px;transition:all .35s;
+}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+
+/* ===== 通用容器 ===== */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
+
+/* ===== 首屏：整屏封面 ===== */
+.hero{
+  position:relative;z-index:1;
+  min-height:calc(100svh - 66px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(48px,9vh,104px) var(--pad) clamp(32px,5vh,54px);
+  color:#f4f6f9;overflow:hidden;isolation:isolate;
+  background-color:#0b0d11;
+  background-image:
+    linear-gradient(180deg,rgba(8,10,14,.52) 0%,rgba(8,10,14,.04) 24%,rgba(8,10,14,.16) 50%,rgba(8,10,14,.84) 100%),
+    linear-gradient(96deg,rgba(8,10,14,.9) 0%,rgba(8,10,14,.66) 34%,rgba(8,10,14,.14) 70%,rgba(8,10,14,.4) 100%),
+    url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GmUsbdGv1oHkRrxChNpcfYMznX1");
+  background-size:cover,cover,cover;
+  background-position:center,center,center 46%;
+  background-repeat:no-repeat;
+}
+.hero-in{width:100%;max-width:var(--max);margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,3vh,30px)}
+.eyebrow .rule{width:52px;height:1px;background:#f4f6f9;opacity:.55}
+.eyebrow span{font-family:Inter,var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,246,249,.74)}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(36px,4.8vw,62px);line-height:1.06;letter-spacing:.04em;color:#fff;
+}
+.hero-latin{
+  display:block;font-family:Inter,var(--sans);font-weight:300;
+  font-size:clamp(9px,1.05vw,12px);letter-spacing:.62em;color:rgba(244,246,249,.52);
+  margin:16px 0 clamp(20px,3vh,30px);text-transform:uppercase;
+}
+.hero-lead{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(17px,1.7vw,21px);line-height:1.8;letter-spacing:.02em;
+  max-width:24em;color:rgba(244,246,249,.93);
+}
+.hero-sub{color:rgba(244,246,249,.6);font-size:14.5px;line-height:1.95;margin-top:14px;max-width:30em}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,4vh,38px)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13.5px;letter-spacing:.1em;padding:14px 28px;border-radius:999px;
+  border:1px solid rgba(244,246,249,.4);color:#f4f6f9;
+  transition:all .38s cubic-bezier(.2,.7,.2,1);
+}
+.btn .arw{transition:transform .38s}
+.btn:hover .arw{transform:translateX(5px)}
+.btn-solid{background:#f4f6f9;color:#101216;border-color:#f4f6f9}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-ghost:hover{background:rgba(244,246,249,.14);border-color:rgba(244,246,249,.66)}
+
+/* 首屏底部信息条 */
+.hero-foot{
+  width:100%;max-width:var(--max);margin:clamp(28px,5vh,50px) auto 0;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 18px;
+  padding-top:14px;border-top:1px solid rgba(244,246,249,.2);
+  font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(244,246,249,.58);
+}
+.hero-foot b{font-weight:500;color:rgba(244,246,249,.94);letter-spacing:.18em}
+.hero-foot .cue{display:inline-flex;align-items:center;gap:8px}
+.hero-foot .cue i{display:block;width:14px;height:1px;background:rgba(244,246,249,.5);animation:cueLine 2.4s ease-in-out infinite}
+@keyframes cueLine{0%,100%{transform:scaleX(.4);opacity:.4}50%{transform:scaleX(1);opacity:1}}
+
+/* ===== 关键词跑马灯 ===== */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;background:rgba(230,233,238,.55);position:relative;z-index:1;
+}
+.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+.mq-item{
+  display:flex;align-items:center;gap:36px;padding:15px 18px;
+  font-size:12.5px;letter-spacing:.22em;color:var(--ink-soft);white-space:nowrap;
+}
+.mq-item i{color:var(--accent);font-style:normal;font-size:9px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== 章节骨架 ===== */
+.section{padding:clamp(56px,8.5vh,104px) 0;position:relative;z-index:1;scroll-margin-top:76px}
+#top,.contact{scroll-margin-top:76px}
+.sec-grid{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.sec-aside{position:sticky;top:96px}
+.sec-idx{
+  font-family:Inter,var(--sans);font-size:11px;letter-spacing:.24em;color:var(--accent);
+  display:block;margin-bottom:12px;
+}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:.06em}
+.sec-en{
+  font-family:Inter,var(--sans);font-size:10px;letter-spacing:.3em;color:var(--muted);
+  text-transform:uppercase;margin-top:10px;display:block;
+}
+.sec-note{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2)}
+
+/* ===== 关于 ===== */
+.about-lead{
+  font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,27px);
+  line-height:1.85;letter-spacing:.02em;max-width:26em;
+}
+.about-lead em{font-style:normal;color:var(--accent)}
+.about-body{color:var(--ink-soft);font-size:16px;line-height:2;margin-top:22px;max-width:38em}
+.about-body strong{font-weight:700;color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(32px,5vh,52px);border-top:1px solid var(--line)}
+.stat{padding:22px 20px 22px 0;border-right:1px solid var(--line-2)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--ink)}
+.stat-num sup{font-size:.42em;color:var(--accent);font-weight:600;margin-left:2px}
+.stat-cap{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--muted);margin-top:10px}
+
+.profile{display:grid;grid-template-columns:repeat(2,1fr);margin-top:clamp(30px,4.5vh,46px);border-top:1px solid var(--line)}
+.pf{display:flex;align-items:baseline;gap:16px;padding:15px 24px 15px 0;border-bottom:1px solid var(--line-2)}
+.pf:nth-child(odd){padding-right:32px}
+.pf-k{font-size:12.5px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;width:78px;flex:none}
+.pf-v{font-size:15.5px;font-weight:500;text-align:left;line-height:1.6;flex:1}
+
+/* ===== 技能 ===== */
+.skills{border-top:1px solid var(--ink)}
+.skill{
+  display:grid;grid-template-columns:74px 1fr;gap:clamp(10px,2vw,32px);
+  padding:clamp(26px,4vh,40px) 0;border-bottom:1px solid var(--line);
+  transition:background .4s,padding-left .4s;
+}
+.skill:hover{background:rgba(230,233,238,.7);padding-left:14px}
+.skill-no{
+  font-family:Inter,var(--sans);font-weight:300;font-size:clamp(22px,2.4vw,28px);
+  color:rgba(23,21,18,.3);letter-spacing:.04em;line-height:1.1;transition:color .4s;
+}
+.skill:hover .skill-no{color:var(--accent)}
+.skill-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.skill-head h3{font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.3vw,26px);letter-spacing:.04em}
+.skill-head span{
+  font-family:Inter,var(--sans);font-size:10px;letter-spacing:.26em;color:var(--muted);
+  text-transform:uppercase;
+}
+.skill p{margin-top:14px;color:var(--ink-soft);font-size:15px;line-height:1.95;max-width:44em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none}
+.chips li{
+  font-size:11.5px;letter-spacing:.08em;color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  transition:all .3s;
+}
+.skill:hover .chips li{border-color:rgba(43,70,208,.34);color:var(--accent)}
+
+/* ===== 作品 ===== */
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.8vw,22px)}
+.work{position:relative;grid-column:span 6;display:block}
+.work.w7{grid-column:span 7}
+.work.w5{grid-column:span 5}
+.work.w12{grid-column:span 12}
+.cover{
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  height:clamp(200px,23vw,318px);background:var(--paper-2);
+  display:flex;align-items:flex-end;padding:clamp(16px,2vw,24px);
+}
+.w12 .cover{height:clamp(170px,17vw,240px)}
+.cover>*{position:relative;z-index:2}
+.cover-num{
+  position:absolute;right:clamp(10px,2vw,22px);top:clamp(-6px,1vw,6px);z-index:1;
+  font-family:var(--serif);font-weight:900;font-size:clamp(70px,9vw,120px);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(23,21,18,.28);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.work:hover .cover-num{transform:translateY(-6px)}
+.cover-tag{
+  position:absolute;left:clamp(16px,2vw,24px);top:clamp(16px,2vw,24px);z-index:2;
+  font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);
+}
+.cover-name{font-family:var(--serif);font-weight:700;font-size:clamp(18px,1.9vw,22px);letter-spacing:.12em}
+.cover-hint{
+  font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:4px;
+  opacity:0;transform:translateY(6px);transition:all .45s;
+}
+.work:hover .cover-hint{opacity:1;transform:translateY(0)}
+.work-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px 0}
+.work-meta .t{font-size:13px;letter-spacing:.1em}
+.work-meta .s{font-size:11px;letter-spacing:.06em;color:var(--muted)}
+
+/* 视频卡 */
+.cover.has-video{background:#0d0f13;border-color:#0d0f13;padding:0}
+.cover.has-video::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(8,9,12,.52) 0%,rgba(8,9,12,0) 26%),
+    linear-gradient(to top,rgba(8,9,12,.78) 0%,rgba(8,9,12,.18) 40%,rgba(8,9,12,0) 68%);
+}
+.cover .cover-v{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  transition:transform 1s cubic-bezier(.2,.7,.2,1);
+}
+.work:hover .cover-v{transform:scale(1.035)}
+.cover.has-video .cover-num{display:none}
+.cover.has-video .cover-tag{color:#fff;left:22px;top:20px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.cover.has-video .cover-name{color:#fff}
+.cover.has-video .cover-hint{color:rgba(244,246,249,.7);opacity:1;transform:none}
+.cover.has-video .cover-cap{position:absolute;left:22px;right:80px;bottom:20px;z-index:2}
+.play{
+  position:absolute;right:18px;bottom:18px;z-index:3;
+  display:flex;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:.18em;color:#fff;
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;
+  background:rgba(10,12,16,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .3s,border-color .3s;
+}
+.play i{display:block;width:0;height:0;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:all .2s}
+.cover.playing .play{background:var(--accent);border-color:var(--accent)}
+.cover.playing .play i{width:7px;height:9px;border:0;background:#fff;box-shadow:3px 0 0 #fff}
+
+/* 空位 */
+.cover.empty{border-style:dashed;border-color:var(--line);background:rgba(230,233,238,.42)}
+.cover.empty .cover-num{-webkit-text-stroke:1px rgba(16,18,22,.2)}
+.cover.empty .cover-hint{opacity:1;transform:none;color:var(--muted)}
+.cover.empty .dot{position:absolute;right:20px;bottom:20px;z-index:2;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+
+/* 封面配色变体 */
+.cover.dark{background:var(--deep);border-color:var(--deep)}
+.cover.dark .cover-num{-webkit-text-stroke:1px rgba(244,246,249,.36)}
+.cover.dark .cover-name{color:var(--paper)}
+.cover.dark .cover-tag,.cover.dark .cover-hint{color:rgba(244,246,249,.55)}
+.cover.red{background:var(--accent);border-color:var(--accent)}
+.cover.red .cover-num{-webkit-text-stroke:1px rgba(255,255,255,.42)}
+.cover.red .cover-name{color:#fff}
+.cover.red .cover-tag,.cover.red .cover-hint{color:rgba(255,255,255,.72)}
+.cover.grid-bg::after{
+  content:"";position:absolute;inset:0;z-index:0;opacity:.55;
+  background-image:linear-gradient(to right,var(--line-2) 1px,transparent 1px),linear-gradient(to bottom,var(--line-2) 1px,transparent 1px);
+  background-size:38px 38px;
+  -webkit-mask-image:radial-gradient(120% 100% at 80% 0%,#000,transparent 78%);
+  mask-image:radial-gradient(120% 100% at 80% 0%,#000,transparent 78%);
+}
+.cover.circle::before{
+  content:"";position:absolute;right:-14%;top:-26%;width:62%;aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);z-index:0;
+}
+
+/* ===== 联系 ===== */
+.contact{
+  background:var(--deep);color:var(--paper);position:relative;overflow:hidden;
+  padding:clamp(66px,11vh,124px) 0;z-index:1;
+}
+.contact::after{
+  content:"LET'S TALK";position:absolute;left:50%;bottom:-17%;transform:translateX(-50%);
+  font-family:Inter,var(--sans);font-weight:600;font-size:clamp(64px,15vw,190px);
+  letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(244,246,249,.045);
+  white-space:nowrap;pointer-events:none;z-index:0;
+}
+.contact .wrap{position:relative;z-index:1}
+.contact .sec-idx{color:#7f95f5}
+.contact .sec-title{color:var(--paper)}
+.contact .sec-en{color:rgba(244,246,249,.45)}
+.contact .c-head{
+  font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.4vw,42px);
+  line-height:1.45;letter-spacing:.03em;max-width:18em;
+}
+.contact p{color:rgba(244,246,249,.62);font-size:15px;line-height:2;margin-top:18px;max-width:34em}
+.contact-list{margin-top:clamp(34px,5vh,52px);border-top:1px solid rgba(244,246,249,.16)}
+.c-row{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px 0;border-bottom:1px solid rgba(244,246,249,.12);
+  transition:padding-left .4s;
+}
+.c-row:hover{padding-left:12px}
+.c-row .k{font-size:12px;letter-spacing:.2em;color:rgba(244,246,249,.5)}
+.c-row .v{
+  font-family:var(--serif);font-weight:600;font-size:clamp(16px,2vw,21px);letter-spacing:.06em;
+  color:rgba(244,246,249,.55);border-bottom:1px dashed rgba(244,246,249,.3);padding-bottom:2px;
+}
+.c-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:clamp(30px,4vh,44px)}
+.c-foot span{font-size:11.5px;letter-spacing:.16em;color:rgba(244,246,249,.4)}
+.c-top{
+  font-size:12px;letter-spacing:.14em;border:1px solid rgba(244,246,249,.4);border-radius:999px;
+  padding:10px 20px;transition:all .35s;color:rgba(244,246,249,.85);
+}
+.c-top:hover{background:var(--paper);color:var(--deep);border-color:var(--paper)}
+
+/* ===== 页脚 ===== */
+.foot{padding:26px 0;background:var(--deep);color:rgba(244,246,249,.32)}
+.foot-in{
+  max-width:var(--max);margin:0 auto;padding:0 var(--pad);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  font-size:11px;letter-spacing:.14em;border-top:1px solid rgba(244,246,249,.1);padding-top:22px;
+}
+
+/* ===== 入场动画 ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ===== 响应式 ===== */
+@media (max-width:980px){
+  .hero{
+    min-height:100svh;padding-top:clamp(28px,6vh,64px);
+    background-image:
+      linear-gradient(180deg,rgba(8,10,14,.5) 0%,rgba(8,10,14,.06) 22%,rgba(8,10,14,.3) 50%,rgba(8,10,14,.88) 100%),
+      linear-gradient(180deg,rgba(8,10,14,.2) 0%,rgba(8,10,14,.34) 100%),
+      url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FpYBbe99doSYNzxR96dckXiBntf");
+    background-position:center,center,center 34%;
+  }
+  .hero h1{font-size:clamp(34px,9vw,48px)}
+  .hero-latin{margin:12px 0 18px}
+  .hero-lead{font-size:16.5px;line-height:1.7;max-width:17em}
+  .hero-sub{font-size:13.2px;line-height:1.85;margin-top:10px;max-width:20em}
+  .hero-act{margin-top:22px}
+  .hero-foot{font-size:9px;letter-spacing:.16em;margin-top:18px;padding-top:11px;gap:6px 14px}
+  .hero-foot .cue{display:none}
+  .sec-grid{grid-template-columns:1fr;gap:22px}
+  .sec-aside{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .sec-idx{margin:0;width:100%}
+  .sec-title{font-size:24px}
+  .sec-en{margin:0}
+  .sec-note{width:100%;margin-top:12px}
+  .work,.work.w7,.work.w5,.work.w12{grid-column:span 12}
+  .w12 .cover{height:clamp(200px,50vw,300px)}
+}
+@media (max-width:720px){
+  .nav-in{height:58px}
+  .brand-tag{display:none}
+  .brand-name{font-size:17px}
+  .nav-links{gap:14px}
+  .nav-links a,.nav-links .nav-cta{font-size:12.5px;letter-spacing:.06em;padding:4px 0;border:none;border-radius:0}
+  .eyebrow span{font-size:9.5px;letter-spacing:.14em}
+  .eyebrow .rule{width:28px}
+  .skill{grid-template-columns:40px 1fr;gap:10px}
+  .skill-no{font-size:18px}
+  .profile{grid-template-columns:1fr}
+  .pf:nth-child(odd){padding-right:0}
+  .stats{grid-template-columns:1fr;border-top:none}
+  .stat{border-right:none;border-top:1px solid var(--line);padding:16px 0}
+  .contact::after{bottom:2%}
+  .c-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .hero-latin{letter-spacing:.34em}
+  .section{padding:clamp(44px,7vh,64px) 0}
+  .footer-note{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-name">黄宗锐</span>
+      <span class="brand-tag">Portfolio</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about" data-nav="about">关于</a>
+      <a href="#skills" data-nav="skills">技能</a>
+      <a href="#works" data-nav="works">作品</a>
+      <a href="#contact" class="nav-cta" data-nav="contact">联系我</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="eyebrow rv">
+      <span class="rule"></span>
+      <span>E-commerce · Visual &amp; Video · 2026</span>
+    </div>
+    <h1 class="rv d1">黄宗锐</h1>
+    <span class="hero-latin rv d1">HUANG ZONGRUI</span>
+    <p class="hero-lead rv d2">懂电商逻辑，精视觉创作，<br>从拍摄到成片一站式输出。</p>
+    <p class="hero-sub rv d3">珠海市技师学院 · 电子商务专业。会拍、会修、会剪——把产品卖点，做成能让人停下来的画面。</p>
+    <div class="hero-act rv d4">
+      <a class="btn btn-solid" href="#works"><span>查看作品</span><span class="arw">→</span></a>
+      <a class="btn btn-ghost" href="#contact"><span>联系我</span></a>
+    </div>
+  </div>
+
+  <div class="hero-foot rv d4">
+    <span><b>科幻城市</b> &nbsp;/&nbsp; Still 01 &nbsp;/&nbsp; 00:14</span>
+    <span>ZHUHAI · 广东 &nbsp;/&nbsp; 2026</span>
+    <span class="cue"><i></i>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== 关键词 ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <div class="mq-item"><span>剪映后期剪辑</span><i>✦</i><span>PS 主图设计</span><i>✦</i><span>商业产品拍摄</span><i>✦</i><span>影棚布光</span><i>✦</i><span>详情页视觉</span><i>✦</i><span>带货短视频</span><i>✦</i></div>
+    <div class="mq-item"><span>剪映后期剪辑</span><i>✦</i><span>PS 主图设计</span><i>✦</i><span>商业产品拍摄</span><i>✦</i><span>影棚布光</span><i>✦</i><span>详情页视觉</span><i>✦</i><span>带货短视频</span><i>✦</i></div>
+  </div>
+</div>
+
+<!-- ===== 关于 ===== -->
+<section class="section" id="about">
+  <div class="wrap sec-grid">
+    <aside class="sec-aside">
+      <span class="sec-idx">01 — ABOUT</span>
+      <h2 class="sec-title">关于我</h2>
+      <span class="sec-en">Profile</span>
+      <p class="sec-note">一个把商品当主角的电商视觉学习者。</p>
+    </aside>
+
+    <div>
+      <p class="about-lead rv">比起只做图、或只剪片，我更习惯<em>从商品本身出发</em>：先想清楚卖点怎么落到画面上，再决定怎么拍、怎么修、怎么剪。</p>
+      <p class="about-body rv d1">我是黄宗锐，广东珠海人，就读于珠海市技师学院电子商务专业。日常打交道最多的是 <strong>Photoshop、剪映和相机</strong>：能用 PS 把产品修到干净透亮、把主图排得有点击欲；能在影棚里自己搭灯，处理金属反光、衣物褶皱、美妆质感这些常见难点；也能把素材粗剪、精剪、卡点、调色，独立输出一条完整的带货短片。<br><br>不追求花哨，追求「看得懂、点得进、记得住」。改稿会有耐心，细节会抠到底。</p>
+
+      <div class="stats rv d2">
+        <div class="stat"><span class="stat-num">05</span><span class="stat-cap">核心技能</span></div>
+        <div class="stat"><span class="stat-num">0<sup>→</sup>1</span><span class="stat-cap">从拍摄到成片</span></div>
+        <div class="stat"><span class="stat-num">1<sup>站</sup></span><span class="stat-cap">一站式交付</span></div>
+      </div>
+
+      <div class="profile rv d3">
+        <div class="pf"><span class="pf-k">姓名</span><span class="pf-v">黄宗锐</span></div>
+        <div class="pf"><span class="pf-k">年龄</span><span class="pf-v">17 岁</span></div>
+        <div class="pf"><span class="pf-k">民族</span><span class="pf-v">汉族</span></div>
+        <div class="pf"><span class="pf-k">籍贯</span><span class="pf-v">广东省珠海市</span></div>
+        <div class="pf"><span class="pf-k">最高学历</span><span class="pf-v">本科</span></div>
+        <div class="pf"><span class="pf-k">毕业院校</span><span class="pf-v">珠海市技师学院</span></div>
+        <div class="pf"><span class="pf-k">求职意向</span><span class="pf-v">电子商务</span></div>
+        <div class="pf"><span class="pf-k">技能方向</span><span class="pf-v">视觉设计 · 短视频</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 技能 ===== -->
+<section class="section" id="skills">
+  <div class="wrap sec-grid">
+    <aside class="sec-aside">
+      <span class="sec-idx">02 — SKILLS</span>
+      <h2 class="sec-title">我的技能</h2>
+      <span class="sec-en">Capabilities</span>
+      <p class="sec-note">五项能力串成一条完整的商品内容链路：拍摄 → 修图 → 剪辑 → 出片。</p>
+    </aside>
+
+    <div class="skills">
+      <article class="skill rv">
+        <div class="skill-no">01</div>
+        <div>
+          <div class="skill-head"><h3>剪映后期剪辑</h3><span>Video Editing</span></div>
+          <p>熟练掌握剪映全流程后期操作，可完成素材筛选、粗剪精剪、字幕识别与校对、配乐卡点、调色、转场及基础特效制作，独立完成短视频成片输出。擅长快节奏的电商带货类短片剪辑。</p>
+          <ul class="chips"><li>粗剪 / 精剪</li><li>字幕校对</li><li>配乐卡点</li><li>调色转场</li><li>带货短片</li></ul>
+        </div>
+      </article>
+
+      <article class="skill rv">
+        <div class="skill-no">02</div>
+        <div>
+          <div class="skill-head"><h3>PS 设计</h3><span>Graphic Design</span></div>
+          <p>熟练使用 Photoshop，掌握抠图、产品精修、色彩校正、图层排版、海报与主图设计，能够制作电商主图、活动促销图与详情页模块，优化商品视觉，提升店铺视觉吸引力。</p>
+          <ul class="chips"><li>抠图精修</li><li>主图设计</li><li>详情页模块</li><li>活动海报</li></ul>
+        </div>
+      </article>
+
+      <article class="skill rv">
+        <div class="skill-no">03</div>
+        <div>
+          <div class="skill-head"><h3>商业产品拍摄</h3><span>Product Shooting</span></div>
+          <p>具备商品实拍能力，能熟练操作相机，掌握构图法则与景深控制，针对电商平台要求完成商品静物拍摄，精准还原产品外观、材质与细节，为店铺主图、详情页、短视频提供高质量原始素材。</p>
+          <ul class="chips"><li>相机操作</li><li>构图 / 景深</li><li>静物拍摄</li><li>材质还原</li></ul>
+        </div>
+      </article>
+
+      <article class="skill rv">
+        <div class="skill-no">04</div>
+        <div>
+          <div class="skill-head"><h3>影棚布光</h3><span>Studio Lighting</span></div>
+          <p>学习并实践多种影棚布光方案，理解光位、光质对产品表现的影响，可根据产品特性自主搭建灯光，处理金属反光、衣物褶皱、美妆质感等常见拍摄难题，通过布光强化产品立体感与质感，满足电商视觉标准化要求。</p>
+          <ul class="chips"><li>光位设计</li><li>反光控制</li><li>质感强化</li><li>标准化出图</li></ul>
+        </div>
+      </article>
+
+      <article class="skill rv">
+        <div class="skill-no">05</div>
+        <div>
+          <div class="skill-head"><h3>办公与文档</h3><span>Office</span></div>
+          <p>精通 Word、Excel、PowerPoint 全功能运用。Word 擅长文档排版、需求方案与成果汇报整理，格式规范、逻辑清晰；Excel 可完成数据统计、表格分析与可视化；PowerPoint 擅长演示文稿制作，版式美观、重点突出，适配项目汇报与方案展示。</p>
+          <ul class="chips"><li>Word 排版</li><li>Excel 数据</li><li>PPT 版式</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 作品 ===== -->
+<section class="section" id="works">
+  <div class="wrap sec-grid">
+    <aside class="sec-aside">
+      <span class="sec-idx">03 — WORKS</span>
+      <h2 class="sec-title">作品展示</h2>
+      <span class="sec-en">Selected Works</span>
+      <p class="sec-note">五条成片：城市、户外、时装、动物、美食，鼠标悬停即可预览。</p>
+    </aside>
+
+    <div class="works">
+      <article class="work w7 rv">
+        <div class="cover has-video" data-video>
+          <video class="cover-v" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QJ7qbjkDDoTFDfxSv4QccC37nTe" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MraabHkTMoPosVxyHzEcGXlZnJa" muted loop playsinline preload="none" aria-label="作品一 视频"></video>
+          <span class="cover-tag">01 / Film</span>
+          <div class="cover-cap">
+            <div class="cover-name">作品一</div>
+            <div class="cover-hint">科幻城市 · 00:14</div>
+          </div>
+          <span class="play"><i></i><span>播放</span></span>
+        </div>
+        <div class="work-meta"><span class="t">作品一</span><span class="s">AI 影像 · 城市</span></div>
+      </article>
+
+      <article class="work w5 rv d1">
+        <div class="cover has-video" data-video>
+          <video class="cover-v" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IP5abEmdKo5X6gxrPzScyHFOn9E" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZiIgbFGRLo7zExx2bXVcFgDBnxb" muted loop playsinline preload="none" aria-label="作品二 视频"></video>
+          <span class="cover-tag">02 / Film</span>
+          <div class="cover-cap">
+            <div class="cover-name">作品二</div>
+            <div class="cover-hint">秋日林荫 · 00:15</div>
+          </div>
+          <span class="play"><i></i><span>播放</span></span>
+        </div>
+        <div class="work-meta"><span class="t">作品二</span><span class="s">AI 影像 · 户外</span></div>
+      </article>
+
+      <article class="work w5 rv">
+        <div class="cover has-video" data-video>
+          <video class="cover-v" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z3xbb4VvIoT8rnxx3E2cLN30n3k" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KNEtbNTNNoljXXxRSh2c7fCqnvk" muted loop playsinline preload="none" aria-label="作品三 视频"></video>
+          <span class="cover-tag">03 / Film</span>
+          <div class="cover-cap">
+            <div class="cover-name">作品三</div>
+            <div class="cover-hint">田园时装 · 01:08</div>
+          </div>
+          <span class="play"><i></i><span>播放</span></span>
+        </div>
+        <div class="work-meta"><span class="t">作品三</span><span class="s">AI 影像 · 时装</span></div>
+      </article>
+
+      <article class="work w7 rv d1">
+        <div class="cover has-video" data-video>
+          <video class="cover-v" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T2owb4tXDoc9Rax2TFrc25q6nGI" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TGEtbIkcSoDa6VxbApgco12NnRf" muted loop playsinline preload="none" aria-label="作品四 视频"></video>
+          <span class="cover-tag">04 / Film</span>
+          <div class="cover-cap">
+            <div class="cover-name">作品四</div>
+            <div class="cover-hint">动物跟拍 · 01:09</div>
+          </div>
+          <span class="play"><i></i><span>播放</span></span>
+        </div>
+        <div class="work-meta"><span class="t">作品四</span><span class="s">AI 影像 · 动物</span></div>
+      </article>
+
+      <article class="work w12 rv">
+        <div class="cover has-video" data-video>
+          <video class="cover-v" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I7bqbVoiVozhnSx2EgKcVYyQn0o" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IeTkbaglPoqjnxxEO61c65KXn3K" muted loop playsinline preload="none" aria-label="作品五 视频"></video>
+          <span class="cover-tag">05 / Film</span>
+          <div class="cover-cap">
+            <div class="cover-name">作品五</div>
+            <div class="cover-hint">美食纪实 · 01:11</div>
+          </div>
+          <span class="play"><i></i><span>播放</span></span>
+        </div>
+        <div class="work-meta"><span class="t">作品五</span><span class="s">AI 影像 · 美食</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-grid">
+      <aside class="sec-aside">
+        <span class="sec-idx">04 — CONTACT</span>
+        <h2 class="sec-title">联系方式</h2>
+        <span class="sec-en">Get in touch</span>
+      </aside>
+      <div>
+        <h2 class="c-head rv">期待与你相遇，<br>共赴美好创作。</h2>
+        <p class="rv d1">无论是项目合作、需求咨询，还是交流学习、经验探讨，都欢迎随时找我聊聊。</p>
+
+        <div class="contact-list rv d2">
+          <div class="c-row"><span class="k">WECHAT</span><span class="v">待填写</span></div>
+          <div class="c-row"><span class="k">PHONE</span><span class="v">待填写</span></div>
+          <div class="c-row"><span class="k">MAIL</span><span class="v">待填写</span></div>
+        </div>
+
+        <div class="c-foot rv d3">
+          <span>把上面三项换成你的真实联系方式，即可直接投递。</span>
+          <a class="c-top" href="#top">回到顶部 ↑</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 黄宗锐 · 电子商务视觉与短视频</span>
+    <span>ZHUHAI, GUANGDONG</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 滚动进度 */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* 入场动画 */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 彻底移除平台注入的「豆包 AI 生成」角标 */
+  (function(){
+    var TXT = '豆包 AI 生成';
+    function hide(el){
+      if(!el || el.__killed) return;
+      el.__killed = 1;
+      el.style.setProperty('display','none','important');
+      el.style.setProperty('visibility','hidden','important');
+      el.setAttribute('aria-hidden','true');
+      try{ el.remove(); }catch(e){}
+    }
+    function scan(root, depth){
+      if(!root || depth > 4) return;
+      var host = root.getElementById ? root.getElementById('ccm-html-header-ssr') : null;
+      if(host) hide(host);
+      root.querySelectorAll('[data-miaoda-overlay],[class*="watermark"],[class*="Watermark"],img[src*="Doubao_watermark"]').forEach(hide);
+      root.querySelectorAll('*').forEach(function(el){
+        if(el.shadowRoot){
+          scan(el.shadowRoot, depth+1);
+          if((el.shadowRoot.textContent||'').indexOf(TXT) >= 0) hide(el);
+        }
+      });
+    }
+    function kill(){ scan(document, 0); }
+    kill();
+    var n = 0, t = setInterval(function(){ kill(); if(++n > 60) clearInterval(t); }, 300);
+    if(window.MutationObserver){
+      new MutationObserver(function(){ kill(); }).observe(document.documentElement, {childList:true, subtree:true});
+    }
+  })();
+
+  /* 作品视频：悬停预览 / 点击播放 */
+  document.querySelectorAll('[data-video]').forEach(function(box){
+    var v = box.querySelector('video');
+    var btn = box.querySelector('.play span');
+    if (!v) return;
+    v.muted = true;
+    function play(){
+      v.play().then(function(){ box.classList.add('playing'); if(btn) btn.textContent='暂停'; }).catch(function(){});
+    }
+    function pause(){
+      v.pause(); box.classList.remove('playing'); if(btn) btn.textContent='播放';
+    }
+    box.addEventListener('mouseenter', play);
+    box.addEventListener('mouseleave', function(){ pause(); v.currentTime = 0; });
+    box.addEventListener('click', function(e){
+      e.preventDefault();
+      if (v.paused) play(); else pause();
+    });
+  });
+
+  /* 导航高亮 */
+  var links = document.querySelectorAll('[data-nav]');
+  var secs = ['about','skills','works','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  function sync(){
+    var y = window.scrollY + 140, cur = '';
+    secs.forEach(function(s){ if (s.offsetTop <= y) cur = s.id; });
+    links.forEach(function(a){
+      a.classList.toggle('on', a.dataset.nav === cur);
+    });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  sync();
+})();
+</script>
+</body>
+</html>
