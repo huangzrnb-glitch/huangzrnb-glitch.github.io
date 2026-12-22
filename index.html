@@ -74,18 +74,18 @@ body::before{
   position:relative;font-size:13px;letter-spacing:.12em;color:var(--ink-soft);
   padding:6px 0;transition:color .3s;
 }
-.nav-links a::after{
+.nav-links a:not(.nav-cta)::after{
   content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
   background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
 }
-.nav-links a:hover{color:var(--accent)}
-.nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1)}
-.nav-links a.on{color:var(--accent)}
+.nav-links a:not(.nav-cta):hover{color:var(--accent)}
+.nav-links a:not(.nav-cta):hover::after,.nav-links a:not(.nav-cta).on::after{transform:scaleX(1)}
+.nav-links a:not(.nav-cta).on{color:var(--accent)}
 .nav-cta{
   font-size:12.5px;letter-spacing:.1em;border:1px solid var(--ink);
   padding:11px 24px;line-height:1;border-radius:999px;transition:all .35s;
 }
-.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.nav-cta:hover,.nav-cta.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* ===== 通用容器 ===== */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
@@ -458,6 +458,7 @@ body::before{
   .brand-name{font-size:17px}
   .nav-links{gap:14px}
   .nav-links a,.nav-links .nav-cta{font-size:12.5px;letter-spacing:.06em;padding:4px 0;border:none;border-radius:0}
+  .nav-links .nav-cta:hover,.nav-links .nav-cta.on{background:none;color:var(--accent);border:none}
   .eyebrow span{font-size:9.5px;letter-spacing:.14em}
   .eyebrow .rule{width:28px}
   .skill{grid-template-columns:40px 1fr;gap:10px}
