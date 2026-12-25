@@ -398,6 +398,110 @@ body.lb-open{overflow:hidden}
   border:1px solid rgba(255,255,255,.22);z-index:0;
 }
 
+
+/* ===== 资料附加区 ===== */
+.archive-lead{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.1vw,26px);line-height:1.8;letter-spacing:.02em;max-width:30em}
+.archive-lead em{font-style:normal;color:var(--accent)}
+.arc-block{margin-top:clamp(30px,4.6vh,46px);padding-top:22px;border-top:1px solid var(--line)}
+.arc-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:6px}
+.arc-no{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.22em;color:var(--accent)}
+.arc-head h3{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2vw,22px);letter-spacing:.08em}
+.arc-en{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.arc-badge{font-size:10px;letter-spacing:.14em;color:var(--accent);border:1px solid rgba(43,70,208,.32);border-radius:999px;padding:2px 10px;transform:translateY(-1px)}
+.arc-desc{font-size:13.5px;color:var(--muted);line-height:1.9;margin:6px 0 16px;max-width:46em}
+
+/* 实训小结 */
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sum{position:relative;background:rgba(255,255,255,.6);border:1px solid var(--line-2);padding:20px 20px 18px;transition:border-color .35s,transform .35s,background .35s}
+.sum:hover{border-color:rgba(43,70,208,.4);transform:translateY(-3px);background:#fff}
+.sum-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sum-no{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--accent)}
+.sum-pos{font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.sum h4{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.08em;margin-top:8px}
+.sum p{font-size:13.5px;line-height:1.9;color:var(--ink-soft);margin-top:9px}
+.sum ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2)}
+.sum li{font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.sum li + li::before{content:"·";margin-right:6px;color:var(--accent)}
+
+/* 脚本文稿截图 */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.doc{display:block;cursor:zoom-in;text-decoration:none;color:inherit}
+.doc-thumb{position:relative;aspect-ratio:4/3.1;overflow:hidden;border:1px solid var(--line);background:#e9ebee}
+.doc-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.doc:hover .doc-thumb img{transform:scale(1.035)}
+.doc-zoom{position:absolute;right:10px;bottom:10px;font-size:10.5px;letter-spacing:.12em;color:#fff;background:rgba(10,12,16,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;opacity:0;transform:translateY(5px);transition:all .35s}
+.doc:hover .doc-zoom,.doc:focus-visible .doc-zoom{opacity:1;transform:none}
+.doc:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.doc-cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 2px 0}
+.doc-cap .t{font-size:13px;letter-spacing:.06em}
+.doc-cap .s{font-size:11px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+
+/* 分镜脚本表 */
+.sec-grid>*{min-width:0}
+.sb-scroll{overflow-x:auto;width:100%;max-width:100%;border-top:1px solid var(--ink);-webkit-overflow-scrolling:touch}
+.sb{width:100%;min-width:780px;border-collapse:collapse}
+.sb th{text-align:left;font-weight:500;font-size:10.5px;letter-spacing:.16em;color:var(--muted);padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sb td{padding:14px 10px;border-bottom:1px solid var(--line-2);vertical-align:top;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.sb tbody tr{transition:background .3s}
+.sb tbody tr:hover{background:rgba(255,255,255,.6)}
+.sb .c-no{font-family:Inter,var(--sans);color:var(--accent);font-weight:600;white-space:nowrap}
+.sb .c-no small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.sb .c-shot{white-space:nowrap;color:var(--ink);font-weight:500}
+.sb .c-line{color:var(--ink)}
+.sb .c-aux{color:var(--muted);font-size:12.5px}
+
+/* 制作工具 */
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.tool{padding:18px 18px 6px 0;border-right:1px solid var(--line-2)}
+.tool:last-child{border-right:none;padding-right:0}
+.tool .k{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+.tool h4{font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:.08em;margin-top:7px}
+.tool p{font-size:12.5px;line-height:1.85;color:var(--muted);margin-top:7px}
+.tool p b{color:var(--ink-soft);font-weight:500}
+
+/* 复盘 */
+.review{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rvw{border:1px solid var(--line);background:rgba(255,255,255,.55);padding:20px 22px 18px;transition:border-color .35s,background .35s}
+.rvw:hover{border-color:rgba(43,70,208,.38);background:#fff}
+.rvw .tag{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--accent)}
+.rvw h4{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.05em;margin-top:8px}
+.rvw p{font-size:13.5px;line-height:1.9;color:var(--ink-soft);margin-top:8px}
+.rvw .fix{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;line-height:1.85;color:var(--ink)}
+.rvw .fix b{color:var(--accent);font-weight:600;margin-right:6px}
+
+/* 花絮 · 草稿 */
+.drawer{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.draft{display:flex;flex-direction:column}
+.draft .doc-thumb{aspect-ratio:16/9.6}
+.slot{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:220px;padding:24px 26px;border:1px dashed rgba(16,18,22,.28);background:repeating-linear-gradient(135deg,rgba(230,233,238,.5) 0 12px,rgba(244,245,247,.2) 12px 24px)}
+.slot .k{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+.slot h4{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.08em}
+.slot p{font-size:13px;line-height:1.85;color:var(--muted);max-width:26em}
+.slot .pill{font-size:11px;letter-spacing:.14em;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.6)}
+
+/* 文稿放大预览 */
+.img-stage{width:min(100%,1080px)}
+.lb-frame.img-frame{aspect-ratio:auto;display:flex;align-items:center;justify-content:center;background:#fff;overflow:auto}
+.img-frame img{display:block;max-width:100%;max-height:calc(100vh - 200px);width:auto;height:auto;margin:0 auto}
+
+@media (max-width:980px){
+  .sum-grid{grid-template-columns:1fr}
+  .docs{grid-template-columns:repeat(2,1fr)}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .tool:nth-child(2n){border-right:none}
+  .tool:nth-child(n+3){border-top:1px solid var(--line-2);padding-top:16px}
+}
+.sb-hint{display:none}
+@media (max-width:720px){
+  .sb-hint{display:block;font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin:10px 0 8px}
+  .docs,.review,.drawer,.tool-grid{grid-template-columns:1fr}
+  .tool{border-right:none;border-bottom:1px solid var(--line-2);padding:16px 0 14px}
+  .tool:nth-child(n+3){border-top:none}
+  .doc-cap{flex-direction:column;gap:2px}
+  .doc-cap .s{white-space:normal}
+  .slot{min-height:180px}
+}
+
 /* ===== 联系 ===== */
 .contact{
   background:var(--deep);color:var(--paper);position:relative;overflow:hidden;
@@ -527,6 +631,7 @@ body.lb-open{overflow:hidden}
       <a href="#about" data-nav="about">关于</a>
       <a href="#skills" data-nav="skills">技能</a>
       <a href="#works" data-nav="works">作品</a>
+      <a href="#appendix" data-nav="appendix">资料</a>
       <a href="#contact" class="nav-cta" data-nav="contact">联系我</a>
     </nav>
   </div>
@@ -780,12 +885,164 @@ body.lb-open{overflow:hidden}
   </div>
 </section>
 
+
+<!-- ===== 资料附加区 ===== -->
+<section class="section" id="appendix">
+  <div class="wrap sec-grid">
+    <aside class="sec-aside">
+      <span class="sec-idx">04 — APPENDIX</span>
+      <h2 class="sec-title">资料附加区</h2>
+      <span class="sec-en">Project Archive</span>
+      <p class="sec-note">一次短视频实训的完整留痕：脚本、分镜、成片、复盘，全部摊开给你看。</p>
+    </aside>
+
+    <div>
+      <p class="archive-lead rv">作品是结果，<em>过程也值得被看见</em>。这里放的是课堂实训的原始材料：写了什么、怎么分镜、用了哪些工具，以及下一次要怎么改。</p>
+
+      <!-- 01 实训小结 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">01</span><h3>实训小结</h3><span class="arc-en">Training Summary</span></div>
+        <p class="arc-desc">三个方向各留一句话：这个方向到底在练什么。</p>
+        <div class="sum-grid">
+          <article class="sum">
+            <div class="sum-top"><span class="sum-no">A · E-COMMERCE</span><span class="sum-pos">已产出脚本</span></div>
+            <h4>电商种草</h4>
+            <p>15 秒只讲一件事：把 7800mAh 翻成“从午后看到深夜”。前 3 秒用生活痛点抓人，中段把参数翻译成场景，结尾用价格和情绪收口。</p>
+            <ul><li>痛点开场</li><li>场景化卖点</li><li>价格收口</li></ul>
+          </article>
+          <article class="sum">
+            <div class="sum-top"><span class="sum-no">B · STORY</span><span class="sum-pos">方法沉淀</span></div>
+            <h4>剧情类短视频</h4>
+            <p>先立人物，再给反转。3 秒内让观众知道“谁、想要什么、卡在哪”，一个场景、两个人物、一次转折就够，结尾留一句能被复述的台词。</p>
+            <ul><li>3 秒冲突</li><li>单场景推进</li><li>台词记忆点</li></ul>
+          </article>
+          <article class="sum">
+            <div class="sum-top"><span class="sum-no">C · STORE VISIT</span><span class="sum-pos">方法沉淀</span></div>
+            <h4>探店短片</h4>
+            <p>像朋友安利，不像广告。第一视角带入，全景交代环境与人气，特写落在招牌菜和手部动作，旁白说人话，价格与地址自然带出。</p>
+            <ul><li>第一视角</li><li>环境—细节—体验</li><li>自然口播</li></ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- 02 脚本文稿截图 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">02</span><h3>脚本文稿截图</h3><span class="arc-en">Scripts &amp; Drafts</span></div>
+        <p class="arc-desc">三份文稿原样留档，点击任意一张可放大查看全文。</p>
+        <div class="docs">
+          <a class="doc" href="javascript:void(0)" role="button" data-img="https://aka.doubaocdn.com/s/1cdqgJVmYy" data-title="分镜脚本 · 一加 Ace 6《追剧自由》" data-sub="电商种草 / 15 秒 / 5 个镜头">
+            <div class="doc-thumb"><img src="https://aka.doubaocdn.com/s/1cdqgJVmYy" alt="分镜脚本：一加 Ace 6 追剧自由" loading="lazy"><span class="doc-zoom">点击放大 ⤢</span></div>
+            <div class="doc-cap"><span class="t">分镜脚本 · 一加 Ace 6</span><span class="s">15″ 电商种草</span></div>
+          </a>
+          <a class="doc" href="javascript:void(0)" role="button" data-img="https://aka.doubaocdn.com/s/VaRx4YLXRU" data-title="汇报讲稿 · 新闻类短视频分析汇报" data-sub="5 页课件配套 / 约 4 分钟">
+            <div class="doc-thumb"><img src="https://aka.doubaocdn.com/s/VaRx4YLXRU" alt="汇报讲稿：新闻类短视频分析" loading="lazy"><span class="doc-zoom">点击放大 ⤢</span></div>
+            <div class="doc-cap"><span class="t">汇报讲稿 · 新闻短视频</span><span class="s">5 页逐页文稿</span></div>
+          </a>
+          <a class="doc" href="javascript:void(0)" role="button" data-img="https://aka.doubaocdn.com/s/IFeTIVlcqc" data-title="案例分析稿 · 非遗醒狮访谈" data-sub="3 个可借鉴点">
+            <div class="doc-thumb"><img src="https://aka.doubaocdn.com/s/IFeTIVlcqc" alt="案例分析稿：非遗醒狮访谈" loading="lazy"><span class="doc-zoom">点击放大 ⤢</span></div>
+            <div class="doc-cap"><span class="t">案例分析稿 · 醒狮访谈</span><span class="s">3 个借鉴点</span></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 03 混剪先导片 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">03</span><h3>混剪先导片</h3><span class="arc-en">Mix Trailer</span></div>
+        <p class="arc-desc">从五条作品里各取 2.6 秒，剪成 16 秒先导片：城市、秋林、时装、动物、美食，一次看完。悬停静音预览，点击放大播放。</p>
+        <article class="work w12">
+          <div class="cover has-video" data-video tabindex="0" role="button" aria-label="放大播放：混剪先导片">
+            <video class="cover-v" src="https://aka.doubaocdn.com/s/TPYbwE2igc" poster="https://aka.doubaocdn.com/s/hLcdvKTkkF" muted loop playsinline preload="none" aria-label="混剪先导片"></video>
+            <span class="cover-tag">Mix / Trailer</span>
+            <div class="cover-cap">
+              <div class="cover-name">混剪先导片</div>
+              <div class="cover-hint">五条作品 · 16 秒 · 2026</div>
+            </div>
+            <span class="play"><i></i><span>放大播放</span></span>
+          </div>
+          <div class="work-meta"><span class="t">混剪先导片</span><span class="s">16″ · 05 FILM</span></div>
+        </article>
+      </div>
+
+      <!-- 04 分镜 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">04</span><h3>分镜脚本</h3><span class="arc-en">Storyboard</span><span class="arc-badge">加分项</span></div>
+        <p class="arc-desc">《一加 Ace 6 · 追剧自由》五镜完整拆分：景别、画面、台词、字幕与音效一一对应。</p>
+        <p class="sb-hint">← 左右滑动查看完整分镜 →</p>
+        <div class="sb-scroll">
+          <table class="sb">
+            <thead><tr><th>镜号 / 时长</th><th>景别 · 运镜</th><th>画面 · 动作</th><th>台词 · 旁白</th><th>字幕 · 音效</th></tr></thead>
+            <tbody>
+          <tr><td class="c-no">01<small>0–3s</small></td><td class="c-shot">暖光近景</td><td>周末午后，女生抱着猫窝在沙发里，手机突然提示电量不足，脸上露出小遗憾</td><td class="c-line">（软声旁白）想窝在家刷一下午剧，却怕手机没电？</td><td class="c-aux">【字幕】追剧自由<br>【音效】轻柔钢琴背景音</td></tr>
+          <tr><td class="c-no">02<small>3–6s</small></td><td class="c-shot">中景平移</td><td>把一加 Ace 6 往抱枕上一放，镜头慢慢扫过满电的屏幕，旁边放着一杯热奶茶</td><td class="c-line">7800mAh 大电池，从午后看到深夜</td><td class="c-aux">【字幕】7800mAh 追剧不中断<br>【音效】奶茶杯轻放桌面声</td></tr>
+          <tr><td class="c-no">03<small>6–9s</small></td><td class="c-shot">特写轻触</td><td>手指在 2.5K 直屏上滑动，画面色彩细腻，连猫的绒毛都看得清清楚楚</td><td class="c-line">超清护眼屏，久看不累眼</td><td class="c-aux">【字幕】护眼超清屏<br>【音效】指尖轻触屏幕声</td></tr>
+          <tr><td class="c-no">04<small>9–12s</small></td><td class="c-shot">生活化快切</td><td>切几个日常碎片：拍猫咪、和朋友视频、睡前刷绘本，全程丝滑流畅</td><td class="c-line">日常每一刻，它都稳稳陪着你</td><td class="c-aux">【字幕】全场景流畅陪伴<br>【音效】快门轻响、视频通话轻音</td></tr>
+          <tr><td class="c-no">05<small>12–15s</small></td><td class="c-shot">全景暖光定格</td><td>手机放在窗边，夕阳落在机身上，弹出温柔的价格提示</td><td class="c-line">2599 元起，把安心揣进兜里</td><td class="c-aux">【字幕】一加 Ace 6 温暖陪伴<br>【音效】钢琴旋律轻轻收束</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 05 制作工具 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">05</span><h3>制作工具</h3><span class="arc-en">Toolkit</span><span class="arc-badge">加分项</span></div>
+        <p class="arc-desc">一条成片背后用到的四类工具：拍摄、剪辑、设计、汇报。</p>
+        <div class="tool-grid">
+          <div class="tool"><span class="k">Shoot</span><h4>拍摄</h4><p><b>相机 / 单反</b> 与 <b>影棚灯</b>；构图、景深与光位自己调，金属反光、衣物褶皱现场解决。</p></div>
+          <div class="tool"><span class="k">Edit</span><h4>剪辑</h4><p><b>剪映专业版</b>：粗剪精剪、字幕、配乐卡点、调色与转场，一条线出成片。</p></div>
+          <div class="tool"><span class="k">Design</span><h4>设计</h4><p><b>Photoshop</b>：抠图、产品精修、主图与封面排版，按平台尺寸成套出图。</p></div>
+          <div class="tool"><span class="k">Report</span><h4>汇报</h4><p><b>PowerPoint · Word · Excel</b>：课件、逐页讲稿与分镜表，排版清楚、重点突出。</p></div>
+        </div>
+      </div>
+
+      <!-- 06 复盘 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">06</span><h3>复盘</h3><span class="arc-en">Review · 2 点</span><span class="arc-badge">加分项</span></div>
+        <p class="arc-desc">从《新闻类短视频分析汇报》里挑出的两处不足，和下一次的具体改法。</p>
+        <div class="review">
+          <article class="rvw">
+            <span class="tag">REVIEW 01 · 字幕</span>
+            <h4>字幕字号偏小，手机上看来不及读</h4>
+            <p>关键设施介绍时字号太小，坐后排和用手机看都容易漏掉信息。</p>
+            <div class="fix"><b>下次这样做 →</b>按 6 英寸手机屏 1 秒读完定字号，关键名词单独上大字卡，不把信息只压在旁白里。</div>
+          </article>
+          <article class="rvw">
+            <span class="tag">REVIEW 02 · 指引</span>
+            <h4>便民点位不够突出，看完记不住在哪</h4>
+            <p>观众知道“有”，却不容易记住“在哪”，信息没有落到画面上。</p>
+            <div class="fix"><b>下次这样做 →</b>点位名 + 定位贴片同步上屏，3 秒内出现；口播、字幕、画面三处强调同一个信息。</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 07 花絮 · 草稿 -->
+      <div class="arc-block rv">
+        <div class="arc-head"><span class="arc-no">07</span><h3>花絮 · 草稿</h3><span class="arc-en">Bloopers &amp; Drafts</span></div>
+        <p class="arc-desc">定稿之前的样子：一份 Word 分镜初稿，和一个留给拍摄花絮的抽屉。</p>
+        <div class="drawer">
+          <div class="draft">
+            <a class="doc" href="javascript:void(0)" role="button" data-img="https://aka.doubaocdn.com/s/p8pgUWmaJO" data-title="分镜脚本初稿 · Word 原稿" data-sub="电商种草 / 15 秒 / 5 个镜头">
+              <div class="doc-thumb"><img src="https://aka.doubaocdn.com/s/p8pgUWmaJO" alt="分镜脚本初稿 Word 原稿" loading="lazy"><span class="doc-zoom">点击放大 ⤢</span></div>
+            </a>
+            <div class="doc-cap"><span class="t">草稿 · 分镜脚本初稿</span><span class="s">Word 原稿</span></div>
+          </div>
+          <div class="slot">
+            <span class="k">Bloopers / 花絮</span>
+            <h4>拍摄花絮 · 预留位</h4>
+            <p>现场 NG、拍摄工作照或剪辑时间线截图，都可以补进这个抽屉。</p>
+            <span class="pill">待补档 · Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 联系 ===== -->
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="sec-grid">
       <aside class="sec-aside">
-        <span class="sec-idx">04 — CONTACT</span>
+        <span class="sec-idx">05 — CONTACT</span>
         <h2 class="sec-title">联系方式</h2>
         <span class="sec-en">Get in touch</span>
       </aside>
@@ -825,6 +1082,20 @@ body.lb-open{overflow:hidden}
     <figcaption class="lb-cap">
       <span class="lb-t" id="lbTitle"></span>
       <span class="lb-s" id="lbSub"></span>
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ===== 文稿放大预览 ===== -->
+<div class="lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="文稿预览" aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="关闭" data-img-close>✕</button>
+  <figure class="lb-stage img-stage">
+    <div class="lb-frame img-frame">
+      <img id="imgZoom" alt="">
+    </div>
+    <figcaption class="lb-cap">
+      <span class="lb-t" id="imgTitle"></span>
+      <span class="lb-s" id="imgSub"></span>
     </figcaption>
   </figure>
 </div>
@@ -962,9 +1233,49 @@ body.lb-open{overflow:hidden}
     });
   });
 
+  /* 文稿截图放大预览 */
+  var imgLb = document.getElementById('imgLightbox');
+  var imgZoom = document.getElementById('imgZoom');
+  var imgTitle = document.getElementById('imgTitle');
+  var imgSub = document.getElementById('imgSub');
+  var imgLast = null;
+  function openImg(el){
+    if (!imgLb || !el) return;
+    imgLast = el;
+    imgZoom.src = el.getAttribute('data-img') || '';
+    imgZoom.alt = el.getAttribute('data-title') || '';
+    imgTitle.textContent = el.getAttribute('data-title') || '';
+    imgSub.textContent = el.getAttribute('data-sub') || '';
+    imgLb.classList.add('open');
+    imgLb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lb-open');
+    var c = imgLb.querySelector('[data-img-close]');
+    if (c) { try { c.focus({preventScroll:true}); } catch(e){} }
+  }
+  function closeImg(){
+    if (!imgLb || !imgLb.classList.contains('open')) return;
+    imgLb.classList.remove('open');
+    imgLb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lb-open');
+    imgZoom.removeAttribute('src');
+    if (imgLast && imgLast.focus) { try { imgLast.focus({preventScroll:true}); } catch(e){} }
+    imgLast = null;
+  }
+  if (imgLb){
+    imgLb.addEventListener('click', function(e){ if (e.target === imgLb) closeImg(); });
+    imgLb.querySelectorAll('[data-img-close]').forEach(function(el){ el.addEventListener('click', closeImg); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.keyCode === 27) closeImg(); });
+    document.querySelectorAll('[data-img]').forEach(function(el){
+      el.addEventListener('click', function(e){ e.preventDefault(); openImg(el); });
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32){ e.preventDefault(); openImg(el); }
+      });
+    });
+  }
+
   /* 导航高亮 */
   var links = document.querySelectorAll('[data-nav]');
-  var secs = ['about','skills','works','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var secs = ['about','skills','works','appendix','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
   function sync(){
     var y = window.scrollY + 140, cur = '';
     secs.forEach(function(s){ if (s.offsetTop <= y) cur = s.id; });
