@@ -628,6 +628,7 @@ body.lb-open{overflow:hidden}
       <span class="brand-tag">Portfolio</span>
     </a>
     <nav class="nav-links">
+      <a href="#top" data-nav="top">首页</a>
       <a href="#about" data-nav="about">关于</a>
       <a href="#skills" data-nav="skills">技能</a>
       <a href="#works" data-nav="works">作品</a>
@@ -1275,7 +1276,7 @@ body.lb-open{overflow:hidden}
 
   /* 导航高亮 */
   var links = document.querySelectorAll('[data-nav]');
-  var secs = ['about','skills','works','appendix','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var secs = ['top','about','skills','works','appendix','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
   function sync(){
     var y = window.scrollY + 140, cur = '';
     secs.forEach(function(s){ if (s.offsetTop <= y) cur = s.id; });
