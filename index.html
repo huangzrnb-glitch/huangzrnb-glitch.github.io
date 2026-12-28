@@ -182,8 +182,8 @@ body::before{
 }
 .sec-note{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2)}
 
-/* 关于 / 技能：左侧小注加蓝色竖线 */
-#about .sec-note,#skills .sec-note{
+/* 各章节左侧小注加蓝色竖线 */
+#about .sec-note,#skills .sec-note,#works .sec-note,#appendix .sec-note{
   margin-top:20px;padding:3px 0 3px 13px;border-top:none;border-left:2px solid var(--accent);
   color:var(--ink-soft);background:linear-gradient(90deg,rgba(43,70,208,.055),rgba(43,70,208,0));
 }
@@ -338,13 +338,23 @@ body::before{
 
 /* ===== 作品 ===== */
 .works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.8vw,22px)}
-.work{position:relative;grid-column:span 6;display:block}
+.works-meta{grid-column:span 12;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2px}
+.works-meta span{
+  display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:11px;letter-spacing:.08em;color:var(--ink-soft);
+  border:1px solid rgba(43,70,208,.16);background:linear-gradient(100deg,rgba(43,70,208,.065),rgba(255,255,255,.62));
+}
+.works-meta b{font-family:Inter,var(--sans);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:0}
+.work{position:relative;grid-column:span 6;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.work:hover{transform:translateY(-4px)}
 .work.w12{grid-column:span 12}
 .cover{
   position:relative;overflow:hidden;border:1px solid var(--line);
   aspect-ratio:16/9;background:var(--paper-2);
   display:flex;align-items:flex-end;padding:clamp(16px,2vw,24px);
+  transition:border-color .38s,box-shadow .38s;
 }
+.work:hover .cover{border-color:rgba(43,70,208,.3);box-shadow:0 20px 44px rgba(16,18,22,.14)}
 .cover>*{position:relative;z-index:2}
 .cover-num{
   position:absolute;right:clamp(10px,2vw,22px);top:clamp(-6px,1vw,6px);z-index:1;
@@ -364,9 +374,13 @@ body::before{
   opacity:0;transform:translateY(6px);transition:all .45s;
 }
 .work:hover .cover-hint{opacity:1;transform:translateY(0)}
-.work-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px 0}
-.work-meta .t{font-size:13px;letter-spacing:.1em}
-.work-meta .s{font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.work-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px 0}
+.work-meta .t{font-size:13px;letter-spacing:.1em;font-weight:500}
+.work-meta .s{
+  font-size:10px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-2);
+  border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.58);transition:all .3s;
+}
+.work:hover .work-meta .s{border-color:rgba(43,70,208,.28);color:var(--accent);background:rgba(43,70,208,.055)}
 
 /* 视频卡 */
 .cover.has-video{background:#0d0f13;border-color:#0d0f13;padding:0;cursor:zoom-in}
@@ -379,7 +393,9 @@ body::before{
 }
 .cover .cover-v{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
 }
+.work:hover .cover.has-video .cover-v{transform:scale(1.025)}
 .cover.has-video .cover-num{display:none}
 .cover.has-video .cover-tag{color:#fff;left:22px;top:20px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .cover.has-video .cover-name{color:#fff}
@@ -703,40 +719,78 @@ body.lb-open{overflow:hidden}
   background:var(--deep);color:var(--paper);position:relative;overflow:hidden;
   padding:clamp(66px,11vh,124px) 0;z-index:1;
 }
+.contact::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(58% 78% at 88% 2%,rgba(43,70,208,.32),rgba(43,70,208,0) 64%),
+    radial-gradient(46% 62% at 2% 96%,rgba(43,70,208,.16),rgba(43,70,208,0) 72%);
+}
 .contact::after{
   content:"LET'S TALK";position:absolute;left:50%;bottom:-17%;transform:translateX(-50%);
   font-family:Inter,var(--sans);font-weight:600;font-size:clamp(64px,15vw,190px);
-  letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(244,246,249,.045);
+  letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(244,246,249,.06);
   white-space:nowrap;pointer-events:none;z-index:0;
 }
 .contact .wrap{position:relative;z-index:1}
-.contact .sec-idx{color:#7f95f5}
+.contact .sec-idx{color:#8fa6ff}
 .contact .sec-title{color:var(--paper)}
 .contact .sec-en{color:rgba(244,246,249,.45)}
+.contact .sec-note{
+  margin-top:20px;padding:3px 0 3px 13px;border-top:none;border-left:2px solid #6f8dff;
+  color:rgba(244,246,249,.56);background:linear-gradient(90deg,rgba(111,141,255,.12),rgba(111,141,255,0));
+}
+.contact-badge{
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;padding:6px 13px;
+  font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(244,246,249,.68);border:1px solid rgba(244,246,249,.16);border-radius:999px;
+  background:rgba(255,255,255,.035);
+}
+.contact-badge i{width:6px;height:6px;border-radius:50%;background:#8fa6ff;box-shadow:0 0 0 4px rgba(143,166,255,.14)}
 .contact .c-head{
   font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.4vw,42px);
   line-height:1.45;letter-spacing:.03em;max-width:18em;
 }
-.contact p{color:rgba(244,246,249,.62);font-size:15px;line-height:2;margin-top:18px;max-width:34em}
-.contact-list{margin-top:clamp(34px,5vh,52px);border-top:1px solid rgba(244,246,249,.16)}
+.contact .c-head em{font-style:normal;color:#9db0ff}
+.contact p{color:rgba(244,246,249,.64);font-size:15px;line-height:2;margin-top:18px;max-width:34em}
+.contact-list{margin-top:clamp(28px,4.4vh,44px);display:flex;flex-direction:column;gap:10px}
 .c-row{
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:20px 0;border-bottom:1px solid rgba(244,246,249,.12);
-  transition:padding-left .4s;
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;
+  padding:15px 18px;border:1px solid rgba(244,246,249,.12);
+  background:linear-gradient(100deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  transition:border-color .35s,background .35s,transform .35s;
 }
-.c-row:hover{padding-left:12px}
-.c-row .k{font-size:12px;letter-spacing:.2em;color:rgba(244,246,249,.5)}
+.c-row::before{
+  content:"";position:absolute;left:0;top:0;width:2px;height:100%;
+  background:#8fa6ff;transform:scaleY(0);transform-origin:top;transition:transform .35s;
+}
+.c-row:hover{border-color:rgba(143,166,255,.38);background:linear-gradient(100deg,rgba(43,70,208,.17),rgba(255,255,255,.03));transform:translateX(4px)}
+.c-row:hover::before{transform:scaleY(1)}
+.c-ico{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+  border-radius:10px;border:1px solid rgba(143,166,255,.26);background:rgba(43,70,208,.18);color:#a9baff;
+  transition:background .35s,color .35s,transform .35s;
+}
+.c-ico svg{width:20px;height:20px;display:block}
+.c-row:hover .c-ico{background:#6f8dff;border-color:#6f8dff;color:#0b0d11;transform:rotate(-3deg)}
+.c-body{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.c-row .k{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:rgba(244,246,249,.46)}
 .c-row .v{
-  font-family:var(--serif);font-weight:600;font-size:clamp(16px,2vw,21px);letter-spacing:.06em;
-  color:rgba(244,246,249,.55);border-bottom:1px dashed rgba(244,246,249,.3);padding-bottom:2px;
+  font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.8vw,21px);letter-spacing:.04em;
+  color:#f4f6f9;border-bottom:none;padding-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.c-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:clamp(30px,4vh,44px)}
-.c-foot span{font-size:11.5px;letter-spacing:.16em;color:rgba(244,246,249,.4)}
+.c-row:hover .v{color:#fff}
+.c-go{
+  margin-left:auto;flex:none;font-size:10.5px;letter-spacing:.14em;color:rgba(244,246,249,.4);
+  transition:color .3s,transform .3s;white-space:nowrap;
+}
+.c-row:hover .c-go{color:#a9baff;transform:translateX(2px)}
+.c-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:clamp(24px,4vh,36px)}
+.c-foot span{font-size:11.5px;letter-spacing:.16em;color:rgba(244,246,249,.46)}
 .c-top{
-  font-size:12px;letter-spacing:.14em;border:1px solid rgba(244,246,249,.4);border-radius:999px;
-  padding:10px 20px;transition:all .35s;color:rgba(244,246,249,.85);
+  font-size:12px;letter-spacing:.14em;border:1px solid rgba(143,166,255,.42);border-radius:999px;
+  padding:10px 20px;transition:all .35s;color:#e3e9ff;
 }
-.c-top:hover{background:var(--paper);color:var(--deep);border-color:var(--paper)}
+.c-top:hover{background:#8fa6ff;color:#0b0d11;border-color:#8fa6ff}
 
 /* ===== 页脚 ===== */
 .foot{padding:26px 0;background:var(--deep);color:rgba(244,246,249,.32)}
@@ -804,7 +858,10 @@ body.lb-open{overflow:hidden}
   .stat:first-child{border-top:none}
   .outputs{padding:0 14px}
   .contact::after{bottom:2%}
-  .c-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .c-row{gap:12px;padding:13px 14px}
+  .c-ico{width:38px;height:38px;border-radius:9px}
+  .c-row .v{font-size:16px;white-space:normal;word-break:break-all}
+  .c-go{font-size:9.5px;letter-spacing:.08em}
   .hero-latin{letter-spacing:.34em}
   .section{padding:clamp(44px,7vh,64px) 0}
   .footer-note{display:none}
@@ -1024,6 +1081,12 @@ body.lb-open{overflow:hidden}
     </aside>
 
     <div class="works">
+      <div class="works-meta rv">
+        <span><b>05</b> 条成片</span>
+        <span><b>05</b> 种题材</span>
+        <span><b>16:9</b> 横屏</span>
+        <span><b>00:14–01:11</b> 时长</span>
+      </div>
       <article class="work rv">
         <div class="cover has-video" data-video tabindex="0" role="button" aria-label="放大播放：作品一 科幻城市">
           <video class="cover-v" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QJ7qbjkDDoTFDfxSv4QccC37nTe" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MraabHkTMoPosVxyHzEcGXlZnJa" muted loop playsinline preload="none" aria-label="作品一 视频"></video>
@@ -1104,7 +1167,7 @@ body.lb-open{overflow:hidden}
     </aside>
 
     <div>
-      <p class="archive-lead rv">作品是结果，<em>过程也值得被看见</em>。这里放的是课堂实训的原材料：写了什么、怎么分镜、用了哪些工具，以及下一次要怎么改。</p>
+      <p class="archive-lead rv">作品是结果，<em>过程也值得被看见</em>。这里放的是课堂实训的原始材料：写了什么、怎么分镜、用了哪些工具，以及下一次要怎么改。</p>
 
       <div class="archive-meta rv d1">
         <span><b>07</b> 份归档材料</span>
@@ -1278,15 +1341,29 @@ body.lb-open{overflow:hidden}
         <span class="sec-idx">05 — CONTACT</span>
         <h2 class="sec-title">联系方式</h2>
         <span class="sec-en">Get in touch</span>
+        <p class="sec-note">把想法发来，一起把它做成能用的画面。</p>
       </aside>
       <div>
-        <h2 class="c-head rv">期待与你相遇，<br>共赴美好创作。</h2>
+        <span class="contact-badge rv"><i></i>Open to work · 2026</span>
+        <h2 class="c-head rv">期待与你相遇，<br>共赴<em>美好创作</em>。</h2>
         <p class="rv d1">无论是项目合作、需求咨询，还是交流学习、经验探讨，都欢迎随时找我聊聊。</p>
 
         <div class="contact-list rv d2">
-          <div class="c-row"><span class="k">WECHAT</span><span class="v">hzr09412</span></div>
-          <div class="c-row"><span class="k">PHONE</span><a class="v" href="tel:13536572993">13536572993</a></div>
-          <div class="c-row"><span class="k">MAIL</span><a class="v" href="mailto:hzr13536572993@qq.com">hzr13536572993@qq.com</a></div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.2c-3.4 0-6 2.2-6 5 0 1.5.8 2.9 2.1 3.8l-.6 2 2.2-1.1c.7.2 1.5.3 2.3.3 3.4 0 6-2.2 6-5s-2.6-5-6-5Z"/><path d="M14.8 9.2c.3-.1.7-.1 1-.1 2.8 0 5 1.8 5 4.2 0 1.3-.7 2.5-1.8 3.3l.5 1.7-1.9-1c-.6.2-1.2.3-1.9.3-2.8 0-5-1.8-5-4.2"/></svg></span>
+            <span class="c-body"><span class="k">WECHAT</span><span class="v">hzr09412</span></span>
+            <span class="c-go">添加 →</span>
+          </div>
+          <a class="c-row" href="tel:13536572993">
+            <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.8h2.7l1.2 3.4-1.7 1.2a13.4 13.4 0 0 0 6.8 6.8l1.2-1.7 3.4 1.2v2.7a1.8 1.8 0 0 1-2 1.8C10.3 19.2 4.8 13.7 4.8 5.8a1.8 1.8 0 0 1 1.8-2Z"/></svg></span>
+            <span class="c-body"><span class="k">PHONE</span><span class="v">13536572993</span></span>
+            <span class="c-go">拨打 →</span>
+          </a>
+          <a class="c-row" href="mailto:hzr13536572993@qq.com">
+            <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.6L19.5 7"/></svg></span>
+            <span class="c-body"><span class="k">MAIL</span><span class="v">hzr13536572993@qq.com</span></span>
+            <span class="c-go">发信 →</span>
+          </a>
         </div>
 
         <div class="c-foot rv d3">
