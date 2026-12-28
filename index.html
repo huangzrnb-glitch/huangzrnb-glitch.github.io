@@ -471,14 +471,51 @@ body.lb-open{overflow:hidden}
 .rvw .fix b{color:var(--accent);font-weight:600;margin-right:6px}
 
 /* 花絮 · 草稿 */
-.drawer{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.drawer{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .draft{display:flex;flex-direction:column}
-.draft .doc-thumb{aspect-ratio:16/9.6}
+.draft .doc-thumb{aspect-ratio:7/6}
+.draft-note{margin-top:14px;padding-top:13px;border-top:1px solid var(--line-2);font-size:12.8px;line-height:1.85;color:var(--muted)}
+.draft-note b{font-weight:500;color:var(--ink-soft)}
+.draft-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none}
+.draft-tags li{font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.6)}
 .slot{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:220px;padding:24px 26px;border:1px dashed rgba(16,18,22,.28);background:repeating-linear-gradient(135deg,rgba(230,233,238,.5) 0 12px,rgba(244,245,247,.2) 12px 24px)}
 .slot .k{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
 .slot h4{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.08em}
 .slot p{font-size:13px;line-height:1.85;color:var(--muted);max-width:26em}
 .slot .pill{font-size:11px;letter-spacing:.14em;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.6)}
+
+/* 案例分析卡 */
+.case-card{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--line);padding:26px 26px 20px;
+}
+.case-card::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--accent) 0%,rgba(43,70,208,.18) 70%,rgba(43,70,208,0) 100%);
+}
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.case-kicker{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+.case-tag{font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.case-title{font-family:var(--serif);font-weight:900;font-size:clamp(23px,2.4vw,30px);letter-spacing:.06em;line-height:1.3;margin-top:12px}
+.case-sub{font-size:12px;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.case-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line-2)}
+.case-stats>div{padding-right:10px;border-right:1px solid var(--line-2)}
+.case-stats>div:last-child{border-right:none;padding-right:0}
+.case-stats b{display:block;font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.15;color:var(--ink)}
+.case-stats b sup{font-family:Inter,var(--sans);font-size:.46em;color:var(--accent);font-weight:600;margin-left:1px}
+.case-stats span{display:block;font-size:10.5px;line-height:1.55;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.case-sec{margin-top:14px}
+.case-label{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
+.case-label::before{content:"";width:4px;height:4px;background:var(--accent);border-radius:50%}
+.case-sec p{font-size:12.8px;line-height:1.88;color:var(--ink-soft);margin-top:4px}
+.case-sec p em{font-style:normal;color:var(--ink);font-weight:500}
+.case-link{
+  margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.1em;color:var(--accent);
+}
+.case-link span{transition:transform .35s}
+.case-link:hover span{transform:translate(3px,-3px)}
 
 /* 文稿放大预览 */
 .img-stage{width:min(100%,1080px)}
@@ -1021,23 +1058,42 @@ body.lb-open{overflow:hidden}
         </div>
       </div>
 
-      <!-- 07 花絮 · 草稿 -->
+      <!-- 07 草稿 · 案例分析 -->
       <div class="arc-block rv">
-        <div class="arc-head"><span class="arc-no">07</span><h3>花絮 · 草稿</h3><span class="arc-en">Bloopers &amp; Drafts</span></div>
-        <p class="arc-desc">定稿之前的样子：一份 Word 分镜初稿，和一个留给拍摄花絮的抽屉。</p>
+        <div class="arc-head"><span class="arc-no">07</span><h3>草稿 · 案例分析</h3><span class="arc-en">Drafts &amp; Case Study</span></div>
+        <p class="arc-desc">定稿之前的样子，和一份值得拆解的爆款：一份 Word 分镜初稿，加一份《好雨知时节》案例分析。</p>
         <div class="drawer">
           <div class="draft">
             <a class="doc" href="javascript:void(0)" role="button" data-img="https://aka.doubaocdn.com/s/p8pgUWmaJO" data-title="分镜脚本初稿 · Word 原稿" data-sub="电商种草 / 15 秒 / 5 个镜头">
               <div class="doc-thumb"><img src="https://aka.doubaocdn.com/s/p8pgUWmaJO" alt="分镜脚本初稿 Word 原稿" loading="lazy"><span class="doc-zoom">点击放大 ⤢</span></div>
             </a>
             <div class="doc-cap"><span class="t">草稿 · 分镜脚本初稿</span><span class="s">Word 原稿</span></div>
+            <p class="draft-note"><b>先写出来，再拍出来。</b>卖点拆解、景别运镜、台词字幕与音效一镜一行排成表，五镜 15 秒的节奏在开拍前就定好。</p>
+            <ul class="draft-tags"><li>5 个镜头</li><li>15 秒</li><li>电商种草</li><li>Word 分镜表</li></ul>
           </div>
-          <div class="slot">
-            <span class="k">Bloopers / 花絮</span>
-            <h4>拍摄花絮 · 预留位</h4>
-            <p>现场 NG、拍摄工作照或剪辑时间线截图，都可以补进这个抽屉。</p>
-            <span class="pill">待补档 · Coming Soon</span>
-          </div>
+          <article class="case-card">
+            <div class="case-top"><span class="case-kicker">Case Study · 案例分析</span><span class="case-tag">真人短剧</span></div>
+            <h4 class="case-title">《好雨知时节》</h4>
+            <p class="case-sub">2026 暑期档 · 红果短剧 · 现实向情感治愈</p>
+            <div class="case-stats">
+              <div><b>30<sup>亿+</sup></b><span>上线 26 天播放量</span></div>
+              <div><b>25<sup>天</sup></b><span>平台热播榜第一</span></div>
+              <div><b>95<sup>%</sup></b><span>AI 漫剧份额下逆势突围</span></div>
+            </div>
+            <div class="case-sec">
+              <span class="case-label">赛道定位</span>
+              <p>跳出霸总复仇、逆袭爽文的红海，切入<em>“轻熟现实向情感治愈”</em>的细分空白；脱离悬浮狗血套路，走贴近都市成年人真实生活的温情写实路线，核心瞄准 <em>25–35 岁有情感经历的女性</em>，避开低龄甜宠的内卷。</p>
+            </div>
+            <div class="case-sec">
+              <span class="case-label">核心看点</span>
+              <p>没有手撕第三者、强行反转的桥段：两个同样遭遇情感背叛的普通人，在大理的慢节奏日常里慢慢靠近、彼此疗愈。演员对手戏松弛自然，没有“工业糖精”；苍山洱海实景拍摄让画面质感远超普通短剧，细节贴合成年人克制又真诚的情感状态。</p>
+            </div>
+            <div class="case-sec">
+              <span class="case-label">成功关键</span>
+              <p>踩中观众对套路化爽剧的审美疲劳，摒弃“三秒一冲突”，用细腻情绪替代悬浮强刺激，靠共鸣带动自发口碑传播；以接近文艺电影的质感跳出“粗制滥造”标签、完成跨圈层破圈，也验证了精品现实向短剧的市场潜力。</p>
+            </div>
+            <a class="case-link" href="https://www.iqiyi.com/a_1caffetnb99.html" target="_blank" rel="noopener"><span>查看原片 · 爱奇艺</span><span>↗</span></a>
+          </article>
         </div>
       </div>
     </div>
