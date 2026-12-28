@@ -46,6 +46,14 @@ body::before{
     radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 55%),
     radial-gradient(80% 55% at 100% 100%,rgba(43,70,208,.07),rgba(43,70,208,0) 70%);
 }
+/* 全页细点阵底纹 */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(16,18,22,.22) 1px,transparent 1.2px);
+  background-size:30px 30px;opacity:.42;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,.28) 58%,rgba(0,0,0,.9) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,.28) 58%,rgba(0,0,0,.9) 100%);
+}
 
 /* 隐藏平台注入的「豆包 AI 生成」标识 */
 #ccm-html-header-ssr,[data-miaoda-overlay],[class*="watermark"],[id*="watermark"]{display:none!important}
@@ -106,7 +114,20 @@ body::before{
   background-position:center,center,center 46%;
   background-repeat:no-repeat;
 }
-.hero-in{width:100%;max-width:var(--max);margin:0 auto}
+.hero::after{
+  content:"";position:absolute;right:clamp(14px,2.4vw,30px);top:clamp(78px,12vh,108px);
+  width:56px;height:56px;z-index:2;pointer-events:none;
+  border-top:1px solid rgba(244,246,249,.28);border-right:1px solid rgba(244,246,249,.28);
+}
+.hero-in{width:100%;max-width:var(--max);margin:0 auto;position:relative;z-index:1}
+.hero-side{
+  position:absolute;right:clamp(34px,3.6vw,52px);top:50%;transform:translateY(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;
+  writing-mode:vertical-rl;font-family:Inter,var(--sans);font-size:8.5px;letter-spacing:.34em;
+  text-transform:uppercase;color:rgba(244,246,249,.45);
+}
+.hero-side::before,.hero-side::after{content:"";width:1px;height:42px;background:linear-gradient(180deg,rgba(244,246,249,.55),rgba(244,246,249,0))}
+.hero-side::after{transform:rotate(180deg)}
 .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,3vh,30px)}
 .eyebrow .rule{width:52px;height:1px;background:#f4f6f9;opacity:.55}
 .eyebrow span{font-family:Inter,var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,246,249,.74)}
@@ -168,31 +189,44 @@ body::before{
 
 /* ===== 章节骨架 ===== */
 .section{padding:clamp(56px,8.5vh,104px) 0;position:relative;z-index:1;scroll-margin-top:76px}
+#skills,#works,#appendix{border-top:1px solid var(--line-2)}
 #top,.contact{scroll-margin-top:76px}
+/* 章节巨型水印 */
+.section[data-wm]::before{
+  content:attr(data-wm);position:absolute;top:18px;right:0;z-index:0;pointer-events:none;
+  font-family:Inter,var(--sans);font-weight:600;font-size:clamp(56px,11vw,156px);line-height:.88;
+  letter-spacing:-.055em;color:transparent;-webkit-text-stroke:1px rgba(16,18,22,.065);white-space:nowrap;
+}
 .sec-grid{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,64px);align-items:start}
 .sec-aside{position:sticky;top:96px}
 .sec-idx{
   font-family:Inter,var(--sans);font-size:11px;letter-spacing:.24em;color:var(--accent);
   display:block;margin-bottom:12px;
 }
+.sec-idx::before{content:"";display:inline-block;width:14px;height:1px;background:currentColor;vertical-align:3px;margin-right:8px}
 .sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:.06em}
+.sec-title::after{content:"";display:block;width:28px;height:2px;background:var(--accent);margin-top:12px}
 .sec-en{
   font-family:Inter,var(--sans);font-size:10px;letter-spacing:.3em;color:var(--muted);
   text-transform:uppercase;margin-top:10px;display:block;
 }
 .sec-note{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2)}
 
-/* 各章节左侧小注加蓝色竖线 */
+/* 关于 / 技能：左侧小注加蓝色竖线 */
 #about .sec-note,#skills .sec-note,#works .sec-note,#appendix .sec-note{
   margin-top:20px;padding:3px 0 3px 13px;border-top:none;border-left:2px solid var(--accent);
   color:var(--ink-soft);background:linear-gradient(90deg,rgba(43,70,208,.055),rgba(43,70,208,0));
 }
 
 /* ===== 关于 ===== */
+.about-kicker{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-family:Inter,var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+.about-kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(43,70,208,.4),rgba(43,70,208,0))}
 .about-lead{
+  position:relative;padding-left:26px;border-left:1px solid rgba(43,70,208,.28);
   font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,27px);
   line-height:1.85;letter-spacing:.02em;max-width:26em;
 }
+.about-lead::before{content:"";position:absolute;left:-1px;top:0;width:2px;height:56px;background:var(--accent)}
 .about-lead em{font-style:normal;color:var(--accent)}
 .about-body{color:var(--ink-soft);font-size:16px;line-height:2;margin-top:22px;max-width:38em}
 .about-body strong{font-weight:700;color:var(--ink)}
@@ -257,7 +291,10 @@ body::before{
 .stat-num sup{font-size:.42em;color:#8ba5ff;font-weight:600;margin-left:1px}
 .stat-cap{display:block;font-size:12.5px;letter-spacing:.12em;color:rgba(255,255,255,.58);margin-top:10px}
 
-.profile{display:grid;grid-template-columns:repeat(2,1fr);margin-top:22px;padding:2px 20px;border:1px solid var(--line-2);background:rgba(255,255,255,.62)}
+.mini-kicker{display:flex;align-items:center;gap:10px;margin-top:24px;font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.mini-kicker span{color:var(--accent);font-weight:600}
+.mini-kicker::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.profile{display:grid;grid-template-columns:repeat(2,1fr);margin-top:10px;padding:2px 20px;border:1px solid var(--line-2);border-top:2px solid rgba(43,70,208,.35);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.5))}
 .pf{display:flex;align-items:baseline;gap:16px;padding:14px 24px 14px 0;border-bottom:1px solid var(--line-2);transition:background .3s,padding-left .3s}
 .pf:nth-child(odd){padding-right:28px}
 .pf:hover{background:linear-gradient(90deg,rgba(43,70,208,.055),rgba(43,70,208,0));padding-left:7px}
@@ -269,7 +306,8 @@ body::before{
 .skills{border-top:none;display:flex;flex-direction:column;gap:12px}
 .skill{
   position:relative;overflow:hidden;display:grid;grid-template-columns:64px 1fr;gap:20px;
-  padding:22px 24px 22px 20px;border:1px solid var(--line-2);background:rgba(255,255,255,.62);
+  padding:22px 24px 22px 20px;border:1px solid var(--line-2);
+  background:radial-gradient(circle at 100% 0,rgba(43,70,208,.08),rgba(43,70,208,0) 34%),rgba(255,255,255,.72);
   transition:background .35s,border-color .35s,transform .35s,box-shadow .35s;
 }
 .skill::before{
@@ -277,11 +315,13 @@ body::before{
   background:linear-gradient(180deg,var(--accent),rgba(43,70,208,.16));transition:opacity .35s;
 }
 .skill::after{
-  content:"";position:absolute;right:-56px;top:-78px;width:230px;height:230px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(43,70,208,.085),rgba(43,70,208,0) 68%);
+  content:attr(data-no);position:absolute;right:18px;top:0;pointer-events:none;
+  font-family:var(--serif);font-weight:900;font-size:76px;line-height:1;letter-spacing:-.02em;
+  color:rgba(43,70,208,.055);transition:color .35s,transform .35s;
 }
-.skill:hover{background:#fff;border-color:rgba(43,70,208,.24);transform:translateY(-2px);box-shadow:0 16px 34px rgba(16,18,22,.055)}
+.skill:hover{background:radial-gradient(circle at 100% 0,rgba(43,70,208,.11),rgba(43,70,208,0) 38%),#fff;border-color:rgba(43,70,208,.24);transform:translateY(-2px);box-shadow:0 16px 34px rgba(16,18,22,.055)}
 .skill:hover::before{opacity:1}
+.skill:hover::after{color:rgba(43,70,208,.09);transform:translateY(-3px)}
 .skill-no{
   position:relative;z-index:1;align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   width:58px;height:58px;color:var(--accent);border:1px solid rgba(43,70,208,.18);
@@ -309,16 +349,23 @@ body::before{
 
 /* 工具栈与熟练度 */
 .stack{
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
-  padding:12px 16px;margin-bottom:14px;border:1px solid var(--line-2);
-  background:linear-gradient(100deg,rgba(43,70,208,.055),rgba(255,255,255,.62) 52%);
+  position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  padding:14px 18px;margin-bottom:14px;border:1px solid #0e1118;
+  background:linear-gradient(100deg,#0e1118 0%,#141a2d 60%,#1b2868 100%);
 }
-.st-k{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;font-weight:600}
+.stack::after{
+  content:"TOOLKIT";position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:0;pointer-events:none;
+  font-family:Inter,var(--sans);font-weight:600;font-size:32px;letter-spacing:.08em;color:rgba(255,255,255,.05);
+}
+.stack > *{position:relative;z-index:1}
+.st-k{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.24em;color:#8fa6ff;text-transform:uppercase;font-weight:600}
 .stack ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .stack li{
-  font-size:11.5px;letter-spacing:.06em;padding:6px 13px;border:1px solid var(--line);
-  border-radius:999px;color:var(--ink-soft);background:#fff;
+  font-size:11.5px;letter-spacing:.06em;padding:6px 13px;border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;color:rgba(244,246,249,.86);background:rgba(255,255,255,.06);
+  transition:all .3s;
 }
+.stack li:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
 .skill-lv{
   display:inline-flex;align-items:center;gap:6px;font-style:normal;font-family:var(--sans);
   font-size:10px;letter-spacing:.16em;color:var(--accent);border:1px solid rgba(43,70,208,.26);
@@ -326,15 +373,25 @@ body::before{
 }
 .skill-lv::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .skill:hover .skill-lv{background:rgba(43,70,208,.11)}
+.skill-head > .skill-dots{display:inline-flex;align-items:center;gap:4px;margin-left:auto;letter-spacing:0}
+.skill-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(16,18,22,.12);transition:background .3s,transform .3s}
+.skill-dots i.on{background:var(--accent)}
+.skill:hover .skill-dots i.on{transform:scale(1.18)}
 .outputs{
-  display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;padding:0 20px;
+  counter-reset:out;display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;padding:0 20px;
   border:1px solid var(--line-2);background:linear-gradient(120deg,rgba(43,70,208,.07),rgba(255,255,255,.58) 60%);
 }
-.out{position:relative;padding:18px 16px 18px 0;border-right:1px solid var(--line-2)}
+.out{position:relative;counter-increment:out;padding:18px 16px 18px 0;border-right:1px solid var(--line-2);transition:background .3s}
+.out:hover{background:linear-gradient(180deg,rgba(43,70,208,.055),rgba(43,70,208,0))}
 .out:last-child{border-right:none;padding-right:0}
 .out::before{content:"";display:block;width:16px;height:2px;background:var(--accent);margin-bottom:12px}
-.out b{display:block;font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.08em}
-.out span{display:block;margin-top:6px;font-size:12px;line-height:1.8;color:var(--muted)}
+.out::after{
+  content:"0" counter(out);position:absolute;right:10px;top:12px;pointer-events:none;
+  font-family:Inter,var(--sans);font-weight:600;font-size:30px;line-height:1;letter-spacing:-.02em;
+  color:rgba(43,70,208,.085);
+}
+.out b{position:relative;z-index:1;display:block;font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.08em}
+.out span{position:relative;z-index:1;display:block;margin-top:6px;font-size:12px;line-height:1.8;color:var(--muted)}
 
 /* ===== 作品 ===== */
 .works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.8vw,22px)}
@@ -381,6 +438,23 @@ body::before{
   border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.58);transition:all .3s;
 }
 .work:hover .work-meta .s{border-color:rgba(43,70,208,.28);color:var(--accent);background:rgba(43,70,208,.055)}
+.works-cta{
+  position:relative;overflow:hidden;grid-column:span 12;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  margin-top:4px;padding:20px 24px;border:1px solid rgba(43,70,208,.18);
+  background:linear-gradient(100deg,rgba(43,70,208,.085),rgba(255,255,255,.74) 62%);
+  transition:background .35s,border-color .35s,transform .35s,box-shadow .35s;
+}
+.works-cta::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--accent)}
+.works-cta:hover{background:linear-gradient(100deg,#18235a,#2b46d0);border-color:#2b46d0;transform:translateY(-2px);box-shadow:0 16px 34px rgba(43,70,208,.18)}
+.wc-l{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px}
+.wc-l b{font-family:var(--serif);font-size:17px;letter-spacing:.06em;color:var(--ink);transition:color .35s}
+.wc-l span{font-size:12.5px;color:var(--muted);transition:color .35s}
+.wc-r{position:relative;z-index:1;flex:none;font-size:12px;letter-spacing:.14em;color:var(--accent);border:1px solid rgba(43,70,208,.3);border-radius:999px;padding:9px 18px;transition:all .35s}
+.wc-r i{font-style:normal;display:inline-block;margin-left:4px;transition:transform .35s}
+.works-cta:hover .wc-l b{color:#fff}
+.works-cta:hover .wc-l span{color:rgba(244,246,249,.65)}
+.works-cta:hover .wc-r{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
+.works-cta:hover .wc-r i{transform:translateX(4px)}
 
 /* 视频卡 */
 .cover.has-video{background:#0d0f13;border-color:#0d0f13;padding:0;cursor:zoom-in}
@@ -491,10 +565,19 @@ body.lb-open{overflow:hidden}
 .archive-meta b sup{font-size:.66em;margin-left:1px}
 
 .arc-block{
-  position:relative;overflow:hidden;margin-top:20px;padding:26px 28px 28px;
+  position:relative;overflow:hidden;margin-top:20px;padding:26px 28px 28px;scroll-margin-top:92px;
   border:1px solid var(--line-2);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.55) 100%);
   transition:border-color .35s,box-shadow .35s;
 }
+/* 资料侧边索引 */
+.arc-index{display:flex;flex-direction:column;margin-top:24px;border-left:1px solid var(--line)}
+.ai-k{font-family:Inter,var(--sans);font-size:9px;letter-spacing:.22em;color:var(--muted);margin-bottom:6px;padding-left:12px}
+.arc-index a{position:relative;display:flex;align-items:baseline;gap:9px;padding:7px 0 7px 12px;font-size:11.5px;letter-spacing:.04em;color:var(--muted);transition:color .3s,padding-left .3s}
+.arc-index a::before{content:"";position:absolute;left:-1px;top:50%;width:2px;height:0;background:var(--accent);transform:translateY(-50%);transition:height .3s}
+.arc-index a b{font-family:Inter,var(--sans);font-size:10px;font-weight:600;letter-spacing:.06em;color:rgba(43,70,208,.55);transition:color .3s}
+.arc-index a:hover,.arc-index a.on{color:var(--accent);padding-left:16px}
+.arc-index a:hover::before,.arc-index a.on::before{height:100%}
+.arc-index a:hover b,.arc-index a.on b{color:var(--accent)}
 .arc-block::before{
   content:"";position:absolute;left:0;top:0;width:100%;height:2px;z-index:2;
   background:linear-gradient(90deg,var(--accent) 0%,rgba(43,70,208,.28) 45%,rgba(43,70,208,0) 100%);opacity:.82;
@@ -734,6 +817,7 @@ body.lb-open{overflow:hidden}
 .contact .wrap{position:relative;z-index:1}
 .contact .sec-idx{color:#8fa6ff}
 .contact .sec-title{color:var(--paper)}
+.contact .sec-title::after{background:#8fa6ff}
 .contact .sec-en{color:rgba(244,246,249,.45)}
 .contact .sec-note{
   margin-top:20px;padding:3px 0 3px 13px;border-top:none;border-left:2px solid #6f8dff;
@@ -752,7 +836,14 @@ body.lb-open{overflow:hidden}
 }
 .contact .c-head em{font-style:normal;color:#9db0ff}
 .contact p{color:rgba(244,246,249,.64);font-size:15px;line-height:2;margin-top:18px;max-width:34em}
-.contact-list{margin-top:clamp(28px,4.4vh,44px);display:flex;flex-direction:column;gap:10px}
+.contact-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.contact-chips span{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  font-size:10.5px;letter-spacing:.08em;color:rgba(244,246,249,.68);
+  border:1px solid rgba(244,246,249,.14);background:rgba(255,255,255,.03);
+}
+.contact-chips i{width:4px;height:4px;border-radius:50%;background:#8fa6ff}
+.contact-list{margin-top:clamp(22px,3.4vh,32px);display:flex;flex-direction:column;gap:10px}
 .c-row{
   position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;
   padding:15px 18px;border:1px solid rgba(244,246,249,.12);
@@ -792,7 +883,27 @@ body.lb-open{overflow:hidden}
 }
 .c-top:hover{background:#8fa6ff;color:#0b0d11;border-color:#8fa6ff}
 
+/* ===== 右侧章节导航 ===== */
+.rail{
+  position:fixed;right:clamp(10px,1.6vw,22px);top:50%;transform:translateY(-50%);z-index:95;
+  display:flex;flex-direction:column;align-items:flex-end;gap:13px;pointer-events:auto;
+}
+.rail a{position:relative;display:flex;align-items:center;gap:8px;min-height:10px}
+.rail a span{
+  order:1;font-family:var(--sans);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line-2);background:rgba(244,245,247,.9);
+  opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s,background .3s,color .3s,border-color .3s;
+  white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(16,18,22,.06);
+}
+.rail a i{order:2;display:block;width:8px;height:8px;border-radius:50%;background:rgba(16,18,22,.3);transition:all .3s;flex:none}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a:hover i,.rail a.on i{background:var(--accent);box-shadow:0 0 0 4px rgba(43,70,208,.14);transform:scale(1.12)}
+.rail.on-dark a i{background:rgba(244,246,249,.42)}
+.rail.on-dark a.on i,.rail.on-dark a:hover i{background:#8fa6ff;box-shadow:0 0 0 4px rgba(143,166,255,.18)}
+.rail.on-dark a span{color:#f4f6f9;border-color:rgba(255,255,255,.14);background:rgba(14,17,24,.92);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+
 /* ===== 页脚 ===== */
+.foot-mid{font-family:Inter,var(--sans);font-size:9.5px;letter-spacing:.24em;color:rgba(244,246,249,.2)}
 .foot{padding:26px 0;background:var(--deep);color:rgba(244,246,249,.32)}
 .foot-in{
   max-width:var(--max);margin:0 auto;padding:0 var(--pad);
@@ -806,6 +917,9 @@ body.lb-open{overflow:hidden}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
 /* ===== 响应式 ===== */
+@media (max-width:1180px){
+  .rail{display:none}
+}
 @media (max-width:980px){
   .hero{
     min-height:100svh;padding-top:clamp(28px,6vh,64px);
@@ -815,6 +929,7 @@ body.lb-open{overflow:hidden}
       url("https://aka.doubaocdn.com/s/edtB3dc5OC");
     background-position:center,center,center 34%;
   }
+  .hero-side,.hero::after{display:none}
   .hero h1{font-size:clamp(34px,9vw,48px)}
   .hero-latin{margin:12px 0 18px}
   .hero-lead{font-size:16.5px;line-height:1.7;max-width:17em}
@@ -828,6 +943,7 @@ body.lb-open{overflow:hidden}
   .sec-title{font-size:24px}
   .sec-en{margin:0}
   .sec-note{width:100%;margin-top:12px}
+  .arc-index{display:none}
   .about-cards{grid-template-columns:1fr}
   .about-cards .ac{border:1px solid var(--line-2);border-top:2px solid rgba(43,70,208,.55);padding:18px 18px 18px}
   .flow ol{grid-template-columns:repeat(2,1fr);gap:10px 16px}
@@ -851,11 +967,12 @@ body.lb-open{overflow:hidden}
   .skill-no{width:48px;height:48px}
   .skill-no span{font-size:15px}
   .skill-no svg{width:17px;height:17px}
-  .profile{grid-template-columns:1fr;padding:2px 14px}
+  .profile{grid-template-columns:1fr}
   .pf:nth-child(odd){padding-right:0}
   .stats{grid-template-columns:1fr;padding:6px 20px}
   .stat{border-right:none;border-top:1px solid rgba(255,255,255,.14);padding:16px 0}
   .stat:first-child{border-top:none}
+  .profile{padding:2px 14px}
   .outputs{padding:0 14px}
   .contact::after{bottom:2%}
   .c-row{gap:12px;padding:13px 14px}
@@ -865,6 +982,11 @@ body.lb-open{overflow:hidden}
   .hero-latin{letter-spacing:.34em}
   .section{padding:clamp(44px,7vh,64px) 0}
   .footer-note{display:none}
+  .foot-mid{display:none}
+  .skill-head > .skill-dots{display:none}
+  .stack::after{display:none}
+  .works-cta{flex-direction:column;align-items:flex-start;padding:18px}
+  .wc-r{align-self:flex-start}
 }
 @media (max-width:380px){
   .eyebrow{gap:9px}
@@ -901,8 +1023,19 @@ body.lb-open{overflow:hidden}
   </div>
 </header>
 
+<!-- ===== 右侧章节导航 ===== -->
+<nav class="rail" id="rail" aria-label="章节快速导航">
+  <a href="#top" data-snav="top"><span>首页</span><i></i></a>
+  <a href="#about" data-snav="about"><span>关于</span><i></i></a>
+  <a href="#skills" data-snav="skills"><span>技能</span><i></i></a>
+  <a href="#works" data-snav="works"><span>作品</span><i></i></a>
+  <a href="#appendix" data-snav="appendix"><span>资料</span><i></i></a>
+  <a href="#contact" data-snav="contact"><span>联系</span><i></i></a>
+</nav>
+
 <!-- ===== 首屏 ===== -->
 <section class="hero" id="top">
+  <div class="hero-side" aria-hidden="true"><span>Portfolio · 2026</span><span>E-commerce Visual</span></div>
   <div class="hero-in">
     <div class="eyebrow rv">
       <span class="rule"></span>
@@ -934,7 +1067,7 @@ body.lb-open{overflow:hidden}
 </div>
 
 <!-- ===== 关于 ===== -->
-<section class="section" id="about">
+<section class="section" id="about" data-wm="PROFILE">
   <div class="wrap sec-grid">
     <aside class="sec-aside">
       <span class="sec-idx">01 — ABOUT</span>
@@ -944,6 +1077,7 @@ body.lb-open{overflow:hidden}
     </aside>
 
     <div>
+      <div class="about-kicker rv"><span>Profile Note</span> · 个人定位</div>
       <p class="about-lead rv">比起只做图、或只剪片，我更习惯<em>从商品本身出发</em>：先想清楚卖点怎么落到画面上，再决定怎么拍、怎么修、怎么剪。</p>
       <p class="about-body rv d1">我是黄宗锐，广东珠海人，就读于珠海市技师学院电子商务专业。日常打交道最多的是 <strong>Photoshop、剪映和相机</strong>：能用 PS 把产品修到干净透亮、把主图排得有点击欲；能在影棚里自己搭灯，处理金属反光、衣物褶皱、美妆质感这些常见难点；也能把素材粗剪、精剪、卡点、调色，独立输出一条完整的带货短片。<br><br>不追求花哨，追求「看得懂、点得进、记得住」。改稿会有耐心，细节会抠到底。</p>
 
@@ -981,6 +1115,7 @@ body.lb-open{overflow:hidden}
         <div class="stat"><span class="stat-num">1<sup>站</sup></span><span class="stat-cap">一站式交付</span></div>
       </div>
 
+      <div class="mini-kicker rv d3"><span>Personal Data</span>基本信息</div>
       <div class="profile rv d3">
         <div class="pf"><span class="pf-k">姓名</span><span class="pf-v">黄宗锐</span></div>
         <div class="pf"><span class="pf-k">年龄</span><span class="pf-v">17 岁</span></div>
@@ -996,7 +1131,7 @@ body.lb-open{overflow:hidden}
 </section>
 
 <!-- ===== 技能 ===== -->
-<section class="section" id="skills">
+<section class="section" id="skills" data-wm="SKILLSET">
   <div class="wrap sec-grid">
     <aside class="sec-aside">
       <span class="sec-idx">02 — SKILLS</span>
@@ -1014,46 +1149,46 @@ body.lb-open{overflow:hidden}
     </div>
 
     <div class="skills">
-      <article class="skill rv">
+      <article class="skill rv" data-no="01">
         <div class="skill-no"><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h17v10a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-10Z"/><path d="M3.5 8.5 4.8 4.8l15.2 2 .5 1.7"/><path d="m7.1 5.2 1.9 2.8M11.1 5.7l1.9 2.8M15.2 6.2l1.9 2.8"/></svg></div>
         <div>
-          <div class="skill-head"><h3>剪映后期剪辑</h3><span>Video Editing</span><em class="skill-lv">熟练</em></div>
+          <div class="skill-head"><h3>剪映后期剪辑</h3><span>Video Editing</span><em class="skill-lv">熟练</em><span class="skill-dots" aria-label="熟练度 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
           <p>熟练掌握剪映全流程后期操作，可完成素材筛选、粗剪精剪、字幕识别与校对、配乐卡点、调色、转场及基础特效制作，独立完成短视频成片输出。擅长快节奏的电商带货类短片剪辑。</p>
           <ul class="chips"><li>粗剪 / 精剪</li><li>字幕校对</li><li>配乐卡点</li><li>调色转场</li><li>带货短片</li></ul>
         </div>
       </article>
 
-      <article class="skill rv">
+      <article class="skill rv" data-no="02">
         <div class="skill-no"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="8.4" cy="9.3" r="1.4"/><path d="m4.5 17 4.6-4.2 3.3 2.8 2.5-2 4.6 3.6"/></svg></div>
         <div>
-          <div class="skill-head"><h3>PS 设计</h3><span>Graphic Design</span><em class="skill-lv">熟练</em></div>
+          <div class="skill-head"><h3>PS 设计</h3><span>Graphic Design</span><em class="skill-lv">熟练</em><span class="skill-dots" aria-label="熟练度 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
           <p>熟练使用 Photoshop，掌握抠图、产品精修、色彩校正、图层排版、海报与主图设计，能够制作电商主图、活动促销图与详情页模块，优化商品视觉，提升店铺视觉吸引力。</p>
           <ul class="chips"><li>抠图精修</li><li>主图设计</li><li>详情页模块</li><li>活动海报</li></ul>
         </div>
       </article>
 
-      <article class="skill rv">
+      <article class="skill rv" data-no="03">
         <div class="skill-no"><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.2-2.2h7.6l1.2 2.2h3v10H4z"/><circle cx="12" cy="13.5" r="3.1"/></svg></div>
         <div>
-          <div class="skill-head"><h3>商业产品拍摄</h3><span>Product Shooting</span><em class="skill-lv">掌握</em></div>
+          <div class="skill-head"><h3>商业产品拍摄</h3><span>Product Shooting</span><em class="skill-lv">掌握</em><span class="skill-dots" aria-label="熟练度 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
           <p>具备商品实拍能力，能熟练操作相机，掌握构图法则与景深控制，针对电商平台要求完成商品静物拍摄，精准还原产品外观、材质与细节，为店铺主图、详情页、短视频提供高质量原始素材。</p>
           <ul class="chips"><li>相机操作</li><li>构图 / 景深</li><li>静物拍摄</li><li>材质还原</li></ul>
         </div>
       </article>
 
-      <article class="skill rv">
+      <article class="skill rv" data-no="04">
         <div class="skill-no"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></svg></div>
         <div>
-          <div class="skill-head"><h3>影棚布光</h3><span>Studio Lighting</span><em class="skill-lv">掌握</em></div>
+          <div class="skill-head"><h3>影棚布光</h3><span>Studio Lighting</span><em class="skill-lv">掌握</em><span class="skill-dots" aria-label="熟练度 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
           <p>学习并实践多种影棚布光方案，理解光位、光质对产品表现的影响，可根据产品特性自主搭建灯光，处理金属反光、衣物褶皱、美妆质感等常见拍摄难题，通过布光强化产品立体感与质感，满足电商视觉标准化要求。</p>
           <ul class="chips"><li>光位设计</li><li>反光控制</li><li>质感强化</li><li>标准化出图</li></ul>
         </div>
       </article>
 
-      <article class="skill rv">
+      <article class="skill rv" data-no="05">
         <div class="skill-no"><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6M9 8.5h2.6"/></svg></div>
         <div>
-          <div class="skill-head"><h3>办公与文档</h3><span>Office</span><em class="skill-lv">精通</em></div>
+          <div class="skill-head"><h3>办公与文档</h3><span>Office</span><em class="skill-lv">精通</em><span class="skill-dots" aria-label="熟练度 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
           <p>精通 Word、Excel、PowerPoint 全功能运用。Word 擅长文档排版、需求方案与成果汇报整理，格式规范、逻辑清晰；Excel 可完成数据统计、表格分析与可视化；PowerPoint 擅长演示文稿制作，版式美观、重点突出，适配项目汇报与方案展示。</p>
           <ul class="chips"><li>Word 排版</li><li>Excel 数据</li><li>PPT 版式</li></ul>
         </div>
@@ -1071,7 +1206,7 @@ body.lb-open{overflow:hidden}
 </section>
 
 <!-- ===== 作品 ===== -->
-<section class="section" id="works">
+<section class="section" id="works" data-wm="PORTFOLIO">
   <div class="wrap sec-grid">
     <aside class="sec-aside">
       <span class="sec-idx">03 — WORKS</span>
@@ -1151,19 +1286,34 @@ body.lb-open{overflow:hidden}
         </div>
         <div class="work-meta"><span class="t">作品五</span><span class="s">美食</span></div>
       </article>
+
+      <a class="works-cta rv" href="#contact">
+        <span class="wc-l"><b>想看完整成片或源文件？</b><span>作品集里的视频、主图与文档，都可以按需发给你。</span></span>
+        <span class="wc-r">联系我 <i>→</i></span>
+      </a>
     </div>
   </div>
 </section>
 
 
 <!-- ===== 资料附加区 ===== -->
-<section class="section" id="appendix">
+<section class="section" id="appendix" data-wm="ARCHIVE">
   <div class="wrap sec-grid">
     <aside class="sec-aside">
       <span class="sec-idx">04 — APPENDIX</span>
       <h2 class="sec-title">资料附加区</h2>
       <span class="sec-en">Project Archive</span>
       <p class="sec-note">一次短视频实训的完整留痕：脚本、分镜、成片、复盘，全部摊开给你看。</p>
+      <nav class="arc-index" aria-label="资料附加区导航">
+        <span class="ai-k">INDEX / 07</span>
+        <a href="#arc-01" data-arc="arc-01"><b>01</b><span>实训小结</span></a>
+        <a href="#arc-02" data-arc="arc-02"><b>02</b><span>脚本文稿</span></a>
+        <a href="#arc-03" data-arc="arc-03"><b>03</b><span>混剪先导片</span></a>
+        <a href="#arc-04" data-arc="arc-04"><b>04</b><span>分镜脚本</span></a>
+        <a href="#arc-05" data-arc="arc-05"><b>05</b><span>制作工具</span></a>
+        <a href="#arc-06" data-arc="arc-06"><b>06</b><span>复盘</span></a>
+        <a href="#arc-07" data-arc="arc-07"><b>07</b><span>草稿与案例</span></a>
+      </nav>
     </aside>
 
     <div>
@@ -1177,7 +1327,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 01 实训小结 -->
-      <div class="arc-block rv" data-no="01">
+      <div class="arc-block rv" id="arc-01" data-no="01">
         <div class="arc-head"><span class="arc-no">01</span><h3>实训小结</h3><span class="arc-en">Training Summary</span></div>
         <p class="arc-desc">三个方向各留一句话：这个方向到底在练什么。</p>
         <div class="sum-grid">
@@ -1203,7 +1353,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 02 脚本文稿截图 -->
-      <div class="arc-block rv" data-no="02">
+      <div class="arc-block rv" id="arc-02" data-no="02">
         <div class="arc-head"><span class="arc-no">02</span><h3>脚本文稿截图</h3><span class="arc-en">Scripts &amp; Drafts</span></div>
         <p class="arc-desc">三份文稿原样留档，点击任意一张可放大查看全文。</p>
         <div class="docs">
@@ -1223,7 +1373,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 03 混剪先导片 -->
-      <div class="arc-block rv" data-no="03">
+      <div class="arc-block rv" id="arc-03" data-no="03">
         <div class="arc-head"><span class="arc-no">03</span><h3>混剪先导片</h3><span class="arc-en">Mix Trailer</span></div>
         <p class="arc-desc">从五条作品里各取 2.6 秒，剪成 16 秒先导片：城市、秋林、时装、动物、美食，一次看完。悬停静音预览，点击放大播放。</p>
         <article class="work w12">
@@ -1241,7 +1391,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 04 分镜 -->
-      <div class="arc-block rv" data-no="04">
+      <div class="arc-block rv" id="arc-04" data-no="04">
         <div class="arc-head"><span class="arc-no">04</span><h3>分镜脚本</h3><span class="arc-en">Storyboard</span><span class="arc-badge">加分项</span></div>
         <p class="arc-desc">《一加 Ace 6 · 追剧自由》五镜完整拆分：景别、画面、台词、字幕与音效一一对应。</p>
         <p class="sb-hint">← 左右滑动查看完整分镜 →</p>
@@ -1260,7 +1410,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 05 制作工具 -->
-      <div class="arc-block rv" data-no="05">
+      <div class="arc-block rv" id="arc-05" data-no="05">
         <div class="arc-head"><span class="arc-no">05</span><h3>制作工具</h3><span class="arc-en">Toolkit</span><span class="arc-badge">加分项</span></div>
         <p class="arc-desc">一条成片背后用到的四类工具：拍摄、剪辑、设计、汇报。</p>
         <div class="tool-grid">
@@ -1272,7 +1422,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 06 复盘 -->
-      <div class="arc-block rv" data-no="06">
+      <div class="arc-block rv" id="arc-06" data-no="06">
         <div class="arc-head"><span class="arc-no">06</span><h3>复盘</h3><span class="arc-en">Review · 2 点</span><span class="arc-badge">加分项</span></div>
         <p class="arc-desc">从《新闻类短视频分析汇报》里挑出的两处不足，和下一次的具体改法。</p>
         <div class="review">
@@ -1292,7 +1442,7 @@ body.lb-open{overflow:hidden}
       </div>
 
       <!-- 07 草稿 · 案例分析 -->
-      <div class="arc-block rv" data-no="07">
+      <div class="arc-block rv" id="arc-07" data-no="07">
         <div class="arc-head"><span class="arc-no">07</span><h3>草稿 · 案例分析</h3><span class="arc-en">Drafts &amp; Case Study</span></div>
         <p class="arc-desc">定稿之前的样子，和一份值得拆解的爆款：一份 Word 分镜初稿，加一份《好雨知时节》案例分析。</p>
         <div class="drawer">
@@ -1347,6 +1497,11 @@ body.lb-open{overflow:hidden}
         <span class="contact-badge rv"><i></i>Open to work · 2026</span>
         <h2 class="c-head rv">期待与你相遇，<br>共赴<em>美好创作</em>。</h2>
         <p class="rv d1">无论是项目合作、需求咨询，还是交流学习、经验探讨，都欢迎随时找我聊聊。</p>
+        <div class="contact-chips rv d1">
+          <span><i></i>坐标 · 珠海</span>
+          <span><i></i>方向 · 电商视觉 / 短视频</span>
+          <span><i></i>状态 · 可联系</span>
+        </div>
 
         <div class="contact-list rv d2">
           <div class="c-row">
@@ -1378,6 +1533,7 @@ body.lb-open{overflow:hidden}
 <footer class="foot">
   <div class="foot-in">
     <span>© 2026 黄宗锐 · 电子商务视觉与短视频</span>
+    <span class="foot-mid">VISUAL / VIDEO / E-COMMERCE</span>
     <span>ZHUHAI, GUANGDONG</span>
   </div>
 </footer>
@@ -1585,6 +1741,10 @@ body.lb-open{overflow:hidden}
 
   /* 导航高亮 */
   var links = document.querySelectorAll('[data-nav]');
+  var slinks = document.querySelectorAll('[data-snav]');
+  var rail = document.getElementById('rail');
+  var arcLinks = document.querySelectorAll('[data-arc]');
+  var arcBlocks = document.querySelectorAll('#appendix .arc-block');
   var secs = ['top','about','skills','works','appendix','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
   function sync(){
     var y = window.scrollY + 140, cur = '';
@@ -1592,6 +1752,16 @@ body.lb-open{overflow:hidden}
     links.forEach(function(a){
       a.classList.toggle('on', a.dataset.nav === cur);
     });
+    slinks.forEach(function(a){ a.classList.toggle('on', a.dataset.snav === cur); });
+    if (rail) rail.classList.toggle('on-dark', cur === 'top' || cur === 'contact');
+    var arcCur = '';
+    if (cur === 'appendix'){
+      var yArc = window.scrollY + 200;
+      arcBlocks.forEach(function(b){
+        if (b.getBoundingClientRect().top + window.scrollY <= yArc) arcCur = b.id;
+      });
+    }
+    arcLinks.forEach(function(a){ a.classList.toggle('on', a.dataset.arc === arcCur); });
   }
   window.addEventListener('scroll', sync, {passive:true});
   sync();
