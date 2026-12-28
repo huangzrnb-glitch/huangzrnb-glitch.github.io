@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黄宗锐 · 电子商务视觉与短视频</title>
+<title>黄宗锐 · 个人简历｜电子商务视觉与短视频</title>
 <meta name="description" content="黄宗锐的个人简历与作品集：电子商务专业，掌握剪映后期、PS 主图设计、商业产品拍摄与影棚布光。">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap">
 <style>
@@ -68,7 +68,7 @@ body::before{
 .brand{display:flex;align-items:baseline;gap:10px}
 .brand-name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em}
 .brand-name::after{content:"";display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:50%;margin-left:6px;transform:translateY(-4px)}
-.brand-tag{font-family:Inter,var(--sans);font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+.brand-tag{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;color:var(--muted);margin-left:2px}
 .nav-links{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px)}
 .nav-links a{
   position:relative;font-size:13px;letter-spacing:.12em;color:var(--ink-soft);
@@ -110,6 +110,7 @@ body::before{
 .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,3vh,30px)}
 .eyebrow .rule{width:52px;height:1px;background:#f4f6f9;opacity:.55}
 .eyebrow span{font-family:Inter,var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,246,249,.74)}
+.eyebrow span b{font-family:var(--sans);font-weight:500;color:#fff;letter-spacing:.18em}
 .hero h1{
   font-family:var(--serif);font-weight:900;
   font-size:clamp(36px,4.8vw,62px);line-height:1.06;letter-spacing:.04em;color:#fff;
@@ -609,6 +610,11 @@ body.lb-open{overflow:hidden}
   .section{padding:clamp(44px,7vh,64px) 0}
   .footer-note{display:none}
 }
+@media (max-width:380px){
+  .eyebrow{gap:9px}
+  .eyebrow .rule{width:20px}
+  .eyebrow span{font-size:9px;letter-spacing:.05em}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -625,7 +631,7 @@ body.lb-open{overflow:hidden}
   <div class="nav-in">
     <a class="brand" href="#top">
       <span class="brand-name">黄宗锐</span>
-      <span class="brand-tag">Portfolio</span>
+      <span class="brand-tag">个人简历</span>
     </a>
     <nav class="nav-links">
       <a href="#top" data-nav="top">首页</a>
@@ -643,7 +649,7 @@ body.lb-open{overflow:hidden}
   <div class="hero-in">
     <div class="eyebrow rv">
       <span class="rule"></span>
-      <span>E-commerce · Visual &amp; Video · 2026</span>
+      <span><b>个人简历</b> · E-commerce · Visual &amp; Video · 2026</span>
     </div>
     <h1 class="rv d1">黄宗锐</h1>
     <span class="hero-latin rv d1">HUANG ZONGRUI</span>
